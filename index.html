@@ -16,55 +16,46 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=2" />
 </head>
 <body>
   <div id="game-container">
     <canvas id="game-canvas"></canvas>
 
-    <!-- HUD SUPERPOSÉ -->
+    <!-- HUD SUPERPOSÉ (ÉPURÉ PC & MOBILE) -->
     <div id="hud">
       <!-- Bandeau supérieur -->
       <div class="hud-top">
         <div class="wood-panel hud-status">
           <div class="hud-title-row">
             <span id="hud-location" class="hud-location">🇫🇷 La Rochelle</span>
-            <span id="hud-scene-badge" class="hud-scene-badge">Au Port</span>
+            <span id="hud-scene-badge" class="hud-scene-badge">Port</span>
             <span id="hud-mp-status" class="mp-status-pill offline">⚪ Solo</span>
           </div>
-          <div id="hud-date" class="hud-date">12 Avril 1532 • 46°09' N, 01°21' O</div>
           <div class="hud-metrics">
-            <span class="metric-item">🪙 <span id="hud-gold" class="metric-value metric-gold">850 Écus</span></span>
+            <span class="metric-item">🪙 <span id="hud-gold" class="metric-value metric-gold">320</span></span>
             <span class="metric-item">⭐ <span id="hud-rep" class="metric-value">15</span></span>
-            <span class="metric-item" title="Régions cartographiées">🗺️ <span id="hud-regions" class="metric-value">1/7</span></span>
-            <span class="metric-item" title="Villes revendiquées hors d'Europe">🏴 <span id="hud-colonies" class="metric-value">0</span></span>
+            <span class="metric-item hud-hide-mobile" title="Régions cartographiées">🗺️ <span id="hud-regions" class="metric-value">1/7</span></span>
+            <span id="hud-date" class="hud-date hud-hide-mobile">12 Avril 1532</span>
           </div>
-          <div id="hud-nav-target" class="hud-nav-target">Lancez une Expédition (🎯) ou tracez un cap (M)</div>
-          <div id="hud-health-line" class="hud-health-line">💧 100% • 🍋 Scorbut 0% • ⚓ Tirant 30%</div>
-          <div id="hud-goal-strip" class="hud-goal-strip" title="Ouvrir vos objectifs & votre progression">
+          <div id="hud-nav-target" class="hud-nav-target hidden"></div>
+          <div id="hud-health-line" class="hud-health-line hidden"></div>
+          <div id="hud-goal-strip" class="hud-goal-strip hud-hide-mobile" title="Ouvrir vos objectifs & votre progression">
             <div class="hud-goal-top">
-              <span id="hud-goal-label">🎯 Objectif : La Grande Hermine</span>
+              <span id="hud-goal-label">🎯 La Grande Hermine</span>
               <span id="hud-goal-pct" class="hud-goal-pct">23%</span>
             </div>
             <div class="hud-goal-track"><div id="hud-goal-fill" class="hud-goal-fill" style="width:23%"></div></div>
-            <div id="hud-mission-line" class="hud-mission-line">⭐ 1ʳᵉ mission disponible [J]</div>
           </div>
         </div>
 
         <div class="hud-nav-cluster">
-          <div class="wood-panel compass-box">
-            <canvas id="compass-canvas" width="84" height="84"></canvas>
+          <div class="wood-panel compass-box hud-hide-mobile">
+            <canvas id="compass-canvas" width="76" height="76"></canvas>
             <div id="wind-readout" class="wind-label">Vent 14 nds</div>
           </div>
           <div class="wood-panel minimap-box">
-            <canvas id="minimap-canvas" width="196" height="100"></canvas>
-            <div id="map-layer-bar" class="map-layer-bar" title="Style de carte mondiale">
-              <button type="button" class="layer-pill active" data-map-style="satellite">🛰️ Sat</button>
-              <button type="button" class="layer-pill" data-map-style="ocean">🌊 Relief</button>
-              <button type="button" class="layer-pill" data-map-style="carto">🗺️ Plan</button>
-              <button type="button" class="layer-pill" data-map-style="offline">📜 Auto</button>
-            </div>
-            <div class="minimap-caption">Planisphère (clic / M)</div>
+            <canvas id="minimap-canvas" width="168" height="86"></canvas>
           </div>
         </div>
       </div>
@@ -84,7 +75,7 @@
         </div>
       </div>
 
-      <!-- Guide / Tutoriel du premier voyage (compact, masquable à tout moment) -->
+      <!-- Guide / Tutoriel du premier voyage (compact, masqué sur mobile) -->
       <div id="tutorial-card" class="wood-panel tutorial-card hidden">
         <div class="tutorial-head">
           <span id="tutorial-step-badge" class="tutorial-badge">🎓 Tuto 1/5</span>
@@ -99,16 +90,16 @@
         </div>
       </div>
 
-      <!-- Chat maritime multijoueur (repliable) -->
-      <div id="mp-chat-box" class="wood-panel mp-chat-box">
+      <!-- Chat maritime multijoueur (replié par défaut sur PC & Mobile) -->
+      <div id="mp-chat-box" class="wood-panel mp-chat-box collapsed">
         <div class="mp-chat-head">
-          <span>💬 Chat Maritime</span>
-          <button id="btn-chat-toggle" type="button" class="mp-chat-toggle" title="Réduire / Ouvrir le chat">▾</button>
+          <span>💬</span>
+          <button id="btn-chat-toggle" type="button" class="mp-chat-toggle" title="Réduire / Ouvrir le chat">▸</button>
         </div>
         <div id="mp-chat-log" class="mp-chat-log"></div>
         <form id="mp-chat-form" class="mp-chat-form">
-          <input id="mp-chat-input" type="text" maxlength="220" placeholder="Message aux capitaines..." autocomplete="off" />
-          <button type="submit" class="btn btn-gold btn-xs">Envoyer</button>
+          <input id="mp-chat-input" type="text" maxlength="220" placeholder="Message..." autocomplete="off" />
+          <button type="submit" class="btn btn-gold btn-xs">OK</button>
         </form>
       </div>
 
@@ -146,11 +137,11 @@
           <button id="btn-cannons" class="btn btn-primary" style="display:none;" title="Engager un combat naval en arène 2D (pleine mer)">⚔️ Engager le combat</button>
           <button id="btn-port-defenses" class="btn btn-gold" style="display:none;" title="Réparer et améliorer les fortifications de ce port">🛡️ Défenses</button>
           <button id="btn-claim-port" class="btn btn-gold" style="display:none;" title="Cette ville découverte est libre : revendiquez-la pour votre Royaume !">🏴 Revendiquer</button>
-          <button id="btn-toggle-scene" class="btn btn-primary">⛵ Prendre la Mer</button>
-          <button id="btn-routes" class="btn btn-sea" title="Créer des Lignes Commerciales automatiques entre villes (L)">🚢 Lignes (0)</button>
-          <button id="btn-multiplayer" class="btn btn-sea" title="Capitaines en ligne, batailles &amp; événements (P)">🌐 <span id="mp-btn-label">En ligne (1)</span></button>
-          <button id="btn-missions" class="btn btn-gold" title="Expéditions d'exploration & Missions (J)">🎯 Missions (0/18)</button>
-          <button id="btn-ledger" class="btn" title="Planisphère & Livre de comptes (M ou Tab)">🌍 Carte (M)</button>
+          <button id="btn-toggle-scene" class="btn btn-primary">⛵ Mer</button>
+          <button id="btn-routes" class="btn btn-sea" title="Lignes commerciales automatiques (L)">🚢 Lignes</button>
+          <button id="btn-multiplayer" class="btn btn-sea" title="Capitaines en ligne, batailles &amp; événements (P)">🌐 <span id="mp-btn-label">1</span></button>
+          <button id="btn-missions" class="btn btn-gold" title="Expéditions &amp; Missions (J)">🎯 Missions</button>
+          <button id="btn-ledger" class="btn" title="Planisphère &amp; Livre de comptes (M)">🌍 Carte</button>
           <button id="btn-mobile-drawer" type="button" class="btn mobile-only" title="Menu rapide mobile">☰ Menu</button>
           <button id="btn-pause" class="btn" title="Menu, Sauvegarde & Sprites (Échap)">⚙️</button>
           <button id="btn-mute" class="btn" title="Activer / couper le son">🔊</button>
@@ -499,6 +490,6 @@
     </div>
   </div>
 
-  <script type="module" src="src/main.js"></script>
+  <script type="module" src="src/main.js?v=2"></script>
 </body>
 </html>

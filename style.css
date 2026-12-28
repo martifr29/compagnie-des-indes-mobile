@@ -131,13 +131,14 @@ body {
   color: var(--text-light);
 }
 
-/* Top-Left Status Panel */
+/* Top-Left Status Panel (compact PC & Mobile) */
 .hud-status {
-  padding: 11px 16px;
+  padding: 8px 12px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  min-width: 268px;
+  gap: 4px;
+  min-width: 210px;
+  max-width: 300px;
 }
 
 .hud-title-row {
@@ -1343,8 +1344,8 @@ kbd {
 
 .mp-chat-box {
   position: fixed;
-  left: 14px;
-  bottom: 136px;
+  right: 16px;
+  top: 138px;
   width: 256px;
   padding: 8px 10px;
   display: flex;
@@ -1353,11 +1354,21 @@ kbd {
   pointer-events: auto;
   z-index: 18;
 }
+.mp-chat-box.collapsed {
+  width: auto;
+  padding: 4px 8px;
+  border-radius: 999px;
+  gap: 0;
+}
+.mp-chat-box.collapsed .mp-chat-head {
+  gap: 6px;
+}
 
 .mp-chat-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   font-family: var(--font-display);
   font-size: 11.5px;
   font-weight: 700;
@@ -1562,10 +1573,6 @@ kbd {
   .mp-room-row {
     grid-template-columns: 1fr;
   }
-  .mp-chat-box {
-    width: 220px;
-    bottom: 112px;
-  }
 }
 
 /* ==========================================================================
@@ -1702,12 +1709,17 @@ kbd {
   margin-bottom: 14px;
 }
 
+.hud-nav-target.hidden,
+.hud-health-line.hidden {
+  display: none !important;
+}
+
 /* Guide / Tutoriel compact (HUD gauche) */
 .tutorial-card {
   position: absolute;
-  top: 226px;
+  top: 148px;
   left: 16px;
-  width: 268px;
+  width: 236px;
   padding: 10px 12px;
   z-index: 32;
   pointer-events: auto;
@@ -2207,65 +2219,65 @@ body.is-mobile .mobile-only {
   max-width: calc(100vw - 24px);
 }
 
-/* Compaction HUD & modales plein écran sur mobile */
+/* Compaction HUD & modales plein écran sur mobile (body.is-mobile + @media sécurité) */
+body.is-mobile .hud-hide-mobile {
+  display: none !important;
+}
 body.is-mobile #hud {
   padding:
-    max(8px, env(safe-area-inset-top))
+    max(6px, env(safe-area-inset-top))
     max(8px, env(safe-area-inset-right))
-    max(8px, env(safe-area-inset-bottom))
+    max(6px, env(safe-area-inset-bottom))
     max(8px, env(safe-area-inset-left));
 }
 body.is-mobile .hud-status {
   min-width: 0;
   max-width: calc(100vw - 118px);
-  padding: 7px 10px;
-  gap: 3px;
+  padding: 5px 9px;
+  gap: 2px;
 }
 body.is-mobile .hud-title-row {
   flex-wrap: wrap;
-  gap: 4px 6px;
+  gap: 3px 6px;
+  padding-bottom: 2px;
 }
 body.is-mobile .hud-location {
-  font-size: 12.5px;
+  font-size: 12px;
 }
 body.is-mobile .hud-scene-badge,
 body.is-mobile .mp-status-pill {
-  font-size: 9px;
-  padding: 2px 6px;
+  font-size: 8.5px;
+  padding: 1px 6px;
 }
-body.is-mobile .hud-date,
-body.is-mobile .hud-health-line,
 body.is-mobile .hud-nav-target,
-body.is-mobile .hud-mission-line {
+body.is-mobile .hud-health-line {
   font-size: 9.5px;
 }
 body.is-mobile .hud-metrics {
   gap: 6px;
   font-size: 11px;
   flex-wrap: wrap;
+  padding-top: 0;
 }
 body.is-mobile .metric-item {
   padding-right: 6px;
 }
-body.is-mobile .compass-box {
-  display: none;
-}
-body.is-mobile .minimap-box {
-  padding: 4px;
-}
-body.is-mobile #minimap-canvas {
-  width: 96px;
-  height: 54px;
-}
+body.is-mobile .compass-box,
+body.is-mobile .tutorial-card,
+body.is-mobile .hud-ship-bars,
+body.is-mobile .hud-goal-strip,
+body.is-mobile #hud-nav-target,
+body.is-mobile #hud-date,
 body.is-mobile .map-layer-bar,
 body.is-mobile .minimap-caption {
-  display: none;
-}
-body.is-mobile .tutorial-card {
   display: none !important;
 }
-body.is-mobile .hud-ship-bars {
-  display: none;
+body.is-mobile .minimap-box {
+  padding: 3px;
+}
+body.is-mobile #minimap-canvas {
+  width: 88px;
+  height: 46px;
 }
 body.is-mobile .hud-bottom {
   justify-content: center;
@@ -2273,6 +2285,7 @@ body.is-mobile .hud-bottom {
 }
 body.is-mobile .hud-actions {
   width: 100%;
+  max-width: 380px;
   justify-content: center;
   gap: 6px;
   flex-wrap: nowrap;
@@ -2293,38 +2306,159 @@ body.is-mobile #btn-claim-port {
 body.is-mobile #btn-toggle-scene,
 body.is-mobile #btn-ledger,
 body.is-mobile #btn-mobile-drawer {
-  min-height: 44px;
-  padding: 0 14px;
-  font-size: 12.5px;
-  flex: 1 1 auto;
+  min-height: 40px;
+  padding: 0 12px;
+  font-size: 12px;
+  flex: 1 1 0;
   justify-content: center;
 }
 body.is-mobile .mp-chat-box {
   right: max(8px, env(safe-area-inset-right));
   left: auto;
-  top: max(76px, calc(env(safe-area-inset-top) + 68px));
+  top: max(62px, calc(env(safe-area-inset-top) + 56px));
   bottom: auto;
-  width: min(280px, calc(100vw - 20px));
+  width: min(260px, calc(100vw - 20px));
   z-index: 32;
-}
-body.is-mobile .mp-chat-box .mp-chat-head {
-  gap: 10px;
 }
 body.is-mobile .mp-chat-box.collapsed {
   width: auto;
-  padding: 4px 10px;
+  padding: 3px 8px;
   border-radius: 999px;
-}
-body.is-mobile .mp-chat-box.collapsed .mp-chat-head span {
-  font-size: 0;
-}
-body.is-mobile .mp-chat-box.collapsed .mp-chat-head span::before {
-  content: '💬';
-  font-size: 14px;
 }
 body.is-mobile .mp-chat-box.collapsed .mp-chat-log,
 body.is-mobile .mp-chat-box.collapsed .mp-chat-form {
   display: none;
+}
+
+body.is-mobile #toast-container {
+  top: max(62px, calc(env(safe-area-inset-top) + 56px));
+  max-width: calc(100vw - 180px);
+}
+body.is-mobile .toast {
+  font-size: 11px;
+  padding: 5px 12px;
+  text-align: center;
+}
+
+/* Sécurité pure CSS si un téléphone est en paysage (ex: 915×412) */
+@media (max-width: 960px), (max-height: 520px) {
+  .mobile-only {
+    display: inline-flex;
+  }
+  #hud {
+    padding:
+      max(6px, env(safe-area-inset-top))
+      max(8px, env(safe-area-inset-right))
+      max(6px, env(safe-area-inset-bottom))
+      max(8px, env(safe-area-inset-left));
+  }
+  .hud-hide-mobile,
+  .compass-box,
+  .tutorial-card,
+  .hud-ship-bars,
+  .hud-goal-strip,
+  #hud-nav-target,
+  #hud-date,
+  .map-layer-bar,
+  .minimap-caption,
+  #sail-controls,
+  #btn-close-hauled,
+  #btn-false-flag,
+  #btn-cannons,
+  #btn-routes,
+  #btn-multiplayer,
+  #btn-missions,
+  #btn-pause,
+  #btn-mute,
+  #btn-port-defenses,
+  #btn-claim-port {
+    display: none !important;
+  }
+  .hud-status {
+    min-width: 0;
+    max-width: calc(100vw - 118px);
+    padding: 5px 9px;
+    gap: 2px;
+  }
+  .hud-title-row {
+    flex-wrap: wrap;
+    gap: 3px 6px;
+    padding-bottom: 2px;
+  }
+  .hud-location {
+    font-size: 12px;
+  }
+  .hud-scene-badge,
+  .mp-status-pill {
+    font-size: 8.5px;
+    padding: 1px 6px;
+  }
+  .hud-nav-target,
+  .hud-health-line {
+    font-size: 9.5px;
+  }
+  .hud-metrics {
+    gap: 6px;
+    font-size: 11px;
+    flex-wrap: wrap;
+    padding-top: 0;
+  }
+  .metric-item {
+    padding-right: 6px;
+  }
+  .minimap-box {
+    padding: 3px;
+  }
+  #minimap-canvas {
+    width: 88px;
+    height: 46px;
+  }
+  .mp-chat-box {
+    right: max(8px, env(safe-area-inset-right));
+    left: auto;
+    top: max(62px, calc(env(safe-area-inset-top) + 56px));
+    bottom: auto;
+    width: min(260px, calc(100vw - 20px));
+    z-index: 32;
+  }
+  .mp-chat-box.collapsed {
+    width: auto;
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .mp-chat-box.collapsed .mp-chat-log,
+  .mp-chat-box.collapsed .mp-chat-form {
+    display: none;
+  }
+  #toast-container {
+    top: max(62px, calc(env(safe-area-inset-top) + 56px));
+    max-width: calc(100vw - 180px);
+  }
+  .toast {
+    font-size: 11px;
+    padding: 5px 12px;
+    text-align: center;
+  }
+  .hud-bottom {
+    justify-content: center;
+    width: 100%;
+  }
+  .hud-actions {
+    width: 100%;
+    max-width: 380px;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+  #btn-toggle-scene,
+  #btn-ledger,
+  #btn-mobile-drawer {
+    min-height: 40px;
+    padding: 0 12px;
+    font-size: 12px;
+    flex: 1 1 0;
+    justify-content: center;
+  }
 }
 
 body.is-mobile .modal-backdrop,
@@ -2390,6 +2524,7 @@ body.is-mobile .controls-summary {
     display: none;
   }
 }
+
 
 /* Bouton & guide d'installation PWA (1 clic Android/Chrome/Edge + guide iOS) */
 .btn-install-app {

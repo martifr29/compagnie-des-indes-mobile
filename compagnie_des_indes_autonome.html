@@ -150,13 +150,14 @@ body {
   color: var(--text-light);
 }
 
-/* Top-Left Status Panel */
+/* Top-Left Status Panel (compact PC & Mobile) */
 .hud-status {
-  padding: 11px 16px;
+  padding: 8px 12px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  min-width: 268px;
+  gap: 4px;
+  min-width: 210px;
+  max-width: 300px;
 }
 
 .hud-title-row {
@@ -1362,8 +1363,8 @@ kbd {
 
 .mp-chat-box {
   position: fixed;
-  left: 14px;
-  bottom: 136px;
+  right: 16px;
+  top: 138px;
   width: 256px;
   padding: 8px 10px;
   display: flex;
@@ -1372,11 +1373,21 @@ kbd {
   pointer-events: auto;
   z-index: 18;
 }
+.mp-chat-box.collapsed {
+  width: auto;
+  padding: 4px 8px;
+  border-radius: 999px;
+  gap: 0;
+}
+.mp-chat-box.collapsed .mp-chat-head {
+  gap: 6px;
+}
 
 .mp-chat-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   font-family: var(--font-display);
   font-size: 11.5px;
   font-weight: 700;
@@ -1581,10 +1592,6 @@ kbd {
   .mp-room-row {
     grid-template-columns: 1fr;
   }
-  .mp-chat-box {
-    width: 220px;
-    bottom: 112px;
-  }
 }
 
 /* ==========================================================================
@@ -1721,12 +1728,17 @@ kbd {
   margin-bottom: 14px;
 }
 
+.hud-nav-target.hidden,
+.hud-health-line.hidden {
+  display: none !important;
+}
+
 /* Guide / Tutoriel compact (HUD gauche) */
 .tutorial-card {
   position: absolute;
-  top: 226px;
+  top: 148px;
   left: 16px;
-  width: 268px;
+  width: 236px;
   padding: 10px 12px;
   z-index: 32;
   pointer-events: auto;
@@ -2226,65 +2238,65 @@ body.is-mobile .mobile-only {
   max-width: calc(100vw - 24px);
 }
 
-/* Compaction HUD & modales plein écran sur mobile */
+/* Compaction HUD & modales plein écran sur mobile (body.is-mobile + @media sécurité) */
+body.is-mobile .hud-hide-mobile {
+  display: none !important;
+}
 body.is-mobile #hud {
   padding:
-    max(8px, env(safe-area-inset-top))
+    max(6px, env(safe-area-inset-top))
     max(8px, env(safe-area-inset-right))
-    max(8px, env(safe-area-inset-bottom))
+    max(6px, env(safe-area-inset-bottom))
     max(8px, env(safe-area-inset-left));
 }
 body.is-mobile .hud-status {
   min-width: 0;
   max-width: calc(100vw - 118px);
-  padding: 7px 10px;
-  gap: 3px;
+  padding: 5px 9px;
+  gap: 2px;
 }
 body.is-mobile .hud-title-row {
   flex-wrap: wrap;
-  gap: 4px 6px;
+  gap: 3px 6px;
+  padding-bottom: 2px;
 }
 body.is-mobile .hud-location {
-  font-size: 12.5px;
+  font-size: 12px;
 }
 body.is-mobile .hud-scene-badge,
 body.is-mobile .mp-status-pill {
-  font-size: 9px;
-  padding: 2px 6px;
+  font-size: 8.5px;
+  padding: 1px 6px;
 }
-body.is-mobile .hud-date,
-body.is-mobile .hud-health-line,
 body.is-mobile .hud-nav-target,
-body.is-mobile .hud-mission-line {
+body.is-mobile .hud-health-line {
   font-size: 9.5px;
 }
 body.is-mobile .hud-metrics {
   gap: 6px;
   font-size: 11px;
   flex-wrap: wrap;
+  padding-top: 0;
 }
 body.is-mobile .metric-item {
   padding-right: 6px;
 }
-body.is-mobile .compass-box {
-  display: none;
-}
-body.is-mobile .minimap-box {
-  padding: 4px;
-}
-body.is-mobile #minimap-canvas {
-  width: 96px;
-  height: 54px;
-}
+body.is-mobile .compass-box,
+body.is-mobile .tutorial-card,
+body.is-mobile .hud-ship-bars,
+body.is-mobile .hud-goal-strip,
+body.is-mobile #hud-nav-target,
+body.is-mobile #hud-date,
 body.is-mobile .map-layer-bar,
 body.is-mobile .minimap-caption {
-  display: none;
-}
-body.is-mobile .tutorial-card {
   display: none !important;
 }
-body.is-mobile .hud-ship-bars {
-  display: none;
+body.is-mobile .minimap-box {
+  padding: 3px;
+}
+body.is-mobile #minimap-canvas {
+  width: 88px;
+  height: 46px;
 }
 body.is-mobile .hud-bottom {
   justify-content: center;
@@ -2292,6 +2304,7 @@ body.is-mobile .hud-bottom {
 }
 body.is-mobile .hud-actions {
   width: 100%;
+  max-width: 380px;
   justify-content: center;
   gap: 6px;
   flex-wrap: nowrap;
@@ -2312,38 +2325,159 @@ body.is-mobile #btn-claim-port {
 body.is-mobile #btn-toggle-scene,
 body.is-mobile #btn-ledger,
 body.is-mobile #btn-mobile-drawer {
-  min-height: 44px;
-  padding: 0 14px;
-  font-size: 12.5px;
-  flex: 1 1 auto;
+  min-height: 40px;
+  padding: 0 12px;
+  font-size: 12px;
+  flex: 1 1 0;
   justify-content: center;
 }
 body.is-mobile .mp-chat-box {
   right: max(8px, env(safe-area-inset-right));
   left: auto;
-  top: max(76px, calc(env(safe-area-inset-top) + 68px));
+  top: max(62px, calc(env(safe-area-inset-top) + 56px));
   bottom: auto;
-  width: min(280px, calc(100vw - 20px));
+  width: min(260px, calc(100vw - 20px));
   z-index: 32;
-}
-body.is-mobile .mp-chat-box .mp-chat-head {
-  gap: 10px;
 }
 body.is-mobile .mp-chat-box.collapsed {
   width: auto;
-  padding: 4px 10px;
+  padding: 3px 8px;
   border-radius: 999px;
-}
-body.is-mobile .mp-chat-box.collapsed .mp-chat-head span {
-  font-size: 0;
-}
-body.is-mobile .mp-chat-box.collapsed .mp-chat-head span::before {
-  content: '💬';
-  font-size: 14px;
 }
 body.is-mobile .mp-chat-box.collapsed .mp-chat-log,
 body.is-mobile .mp-chat-box.collapsed .mp-chat-form {
   display: none;
+}
+
+body.is-mobile #toast-container {
+  top: max(62px, calc(env(safe-area-inset-top) + 56px));
+  max-width: calc(100vw - 180px);
+}
+body.is-mobile .toast {
+  font-size: 11px;
+  padding: 5px 12px;
+  text-align: center;
+}
+
+/* Sécurité pure CSS si un téléphone est en paysage (ex: 915×412) */
+@media (max-width: 960px), (max-height: 520px) {
+  .mobile-only {
+    display: inline-flex;
+  }
+  #hud {
+    padding:
+      max(6px, env(safe-area-inset-top))
+      max(8px, env(safe-area-inset-right))
+      max(6px, env(safe-area-inset-bottom))
+      max(8px, env(safe-area-inset-left));
+  }
+  .hud-hide-mobile,
+  .compass-box,
+  .tutorial-card,
+  .hud-ship-bars,
+  .hud-goal-strip,
+  #hud-nav-target,
+  #hud-date,
+  .map-layer-bar,
+  .minimap-caption,
+  #sail-controls,
+  #btn-close-hauled,
+  #btn-false-flag,
+  #btn-cannons,
+  #btn-routes,
+  #btn-multiplayer,
+  #btn-missions,
+  #btn-pause,
+  #btn-mute,
+  #btn-port-defenses,
+  #btn-claim-port {
+    display: none !important;
+  }
+  .hud-status {
+    min-width: 0;
+    max-width: calc(100vw - 118px);
+    padding: 5px 9px;
+    gap: 2px;
+  }
+  .hud-title-row {
+    flex-wrap: wrap;
+    gap: 3px 6px;
+    padding-bottom: 2px;
+  }
+  .hud-location {
+    font-size: 12px;
+  }
+  .hud-scene-badge,
+  .mp-status-pill {
+    font-size: 8.5px;
+    padding: 1px 6px;
+  }
+  .hud-nav-target,
+  .hud-health-line {
+    font-size: 9.5px;
+  }
+  .hud-metrics {
+    gap: 6px;
+    font-size: 11px;
+    flex-wrap: wrap;
+    padding-top: 0;
+  }
+  .metric-item {
+    padding-right: 6px;
+  }
+  .minimap-box {
+    padding: 3px;
+  }
+  #minimap-canvas {
+    width: 88px;
+    height: 46px;
+  }
+  .mp-chat-box {
+    right: max(8px, env(safe-area-inset-right));
+    left: auto;
+    top: max(62px, calc(env(safe-area-inset-top) + 56px));
+    bottom: auto;
+    width: min(260px, calc(100vw - 20px));
+    z-index: 32;
+  }
+  .mp-chat-box.collapsed {
+    width: auto;
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .mp-chat-box.collapsed .mp-chat-log,
+  .mp-chat-box.collapsed .mp-chat-form {
+    display: none;
+  }
+  #toast-container {
+    top: max(62px, calc(env(safe-area-inset-top) + 56px));
+    max-width: calc(100vw - 180px);
+  }
+  .toast {
+    font-size: 11px;
+    padding: 5px 12px;
+    text-align: center;
+  }
+  .hud-bottom {
+    justify-content: center;
+    width: 100%;
+  }
+  .hud-actions {
+    width: 100%;
+    max-width: 380px;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+  #btn-toggle-scene,
+  #btn-ledger,
+  #btn-mobile-drawer {
+    min-height: 40px;
+    padding: 0 12px;
+    font-size: 12px;
+    flex: 1 1 0;
+    justify-content: center;
+  }
 }
 
 body.is-mobile .modal-backdrop,
@@ -2409,6 +2543,7 @@ body.is-mobile .controls-summary {
     display: none;
   }
 }
+
 
 /* Bouton & guide d'installation PWA (1 clic Android/Chrome/Edge + guide iOS) */
 .btn-install-app {
@@ -2483,49 +2618,40 @@ body.is-mobile .controls-summary {
   <div id="game-container">
     <canvas id="game-canvas"></canvas>
 
-    <!-- HUD SUPERPOSÉ -->
+    <!-- HUD SUPERPOSÉ (ÉPURÉ PC & MOBILE) -->
     <div id="hud">
       <!-- Bandeau supérieur -->
       <div class="hud-top">
         <div class="wood-panel hud-status">
           <div class="hud-title-row">
             <span id="hud-location" class="hud-location">🇫🇷 La Rochelle</span>
-            <span id="hud-scene-badge" class="hud-scene-badge">Au Port</span>
+            <span id="hud-scene-badge" class="hud-scene-badge">Port</span>
             <span id="hud-mp-status" class="mp-status-pill offline">⚪ Solo</span>
           </div>
-          <div id="hud-date" class="hud-date">12 Avril 1532 • 46°09' N, 01°21' O</div>
           <div class="hud-metrics">
-            <span class="metric-item">🪙 <span id="hud-gold" class="metric-value metric-gold">850 Écus</span></span>
+            <span class="metric-item">🪙 <span id="hud-gold" class="metric-value metric-gold">320</span></span>
             <span class="metric-item">⭐ <span id="hud-rep" class="metric-value">15</span></span>
-            <span class="metric-item" title="Régions cartographiées">🗺️ <span id="hud-regions" class="metric-value">1/7</span></span>
-            <span class="metric-item" title="Villes revendiquées hors d'Europe">🏴 <span id="hud-colonies" class="metric-value">0</span></span>
+            <span class="metric-item hud-hide-mobile" title="Régions cartographiées">🗺️ <span id="hud-regions" class="metric-value">1/7</span></span>
+            <span id="hud-date" class="hud-date hud-hide-mobile">12 Avril 1532</span>
           </div>
-          <div id="hud-nav-target" class="hud-nav-target">Lancez une Expédition (🎯) ou tracez un cap (M)</div>
-          <div id="hud-health-line" class="hud-health-line">💧 100% • 🍋 Scorbut 0% • ⚓ Tirant 30%</div>
-          <div id="hud-goal-strip" class="hud-goal-strip" title="Ouvrir vos objectifs & votre progression">
+          <div id="hud-nav-target" class="hud-nav-target hidden"></div>
+          <div id="hud-health-line" class="hud-health-line hidden"></div>
+          <div id="hud-goal-strip" class="hud-goal-strip hud-hide-mobile" title="Ouvrir vos objectifs & votre progression">
             <div class="hud-goal-top">
-              <span id="hud-goal-label">🎯 Objectif : La Grande Hermine</span>
+              <span id="hud-goal-label">🎯 La Grande Hermine</span>
               <span id="hud-goal-pct" class="hud-goal-pct">23%</span>
             </div>
             <div class="hud-goal-track"><div id="hud-goal-fill" class="hud-goal-fill" style="width:23%"></div></div>
-            <div id="hud-mission-line" class="hud-mission-line">⭐ 1ʳᵉ mission disponible [J]</div>
           </div>
         </div>
 
         <div class="hud-nav-cluster">
-          <div class="wood-panel compass-box">
-            <canvas id="compass-canvas" width="84" height="84"></canvas>
+          <div class="wood-panel compass-box hud-hide-mobile">
+            <canvas id="compass-canvas" width="76" height="76"></canvas>
             <div id="wind-readout" class="wind-label">Vent 14 nds</div>
           </div>
           <div class="wood-panel minimap-box">
-            <canvas id="minimap-canvas" width="196" height="100"></canvas>
-            <div id="map-layer-bar" class="map-layer-bar" title="Style de carte mondiale">
-              <button type="button" class="layer-pill active" data-map-style="satellite">🛰️ Sat</button>
-              <button type="button" class="layer-pill" data-map-style="ocean">🌊 Relief</button>
-              <button type="button" class="layer-pill" data-map-style="carto">🗺️ Plan</button>
-              <button type="button" class="layer-pill" data-map-style="offline">📜 Auto</button>
-            </div>
-            <div class="minimap-caption">Planisphère (clic / M)</div>
+            <canvas id="minimap-canvas" width="168" height="86"></canvas>
           </div>
         </div>
       </div>
@@ -2545,7 +2671,7 @@ body.is-mobile .controls-summary {
         </div>
       </div>
 
-      <!-- Guide / Tutoriel du premier voyage (compact, masquable à tout moment) -->
+      <!-- Guide / Tutoriel du premier voyage (compact, masqué sur mobile) -->
       <div id="tutorial-card" class="wood-panel tutorial-card hidden">
         <div class="tutorial-head">
           <span id="tutorial-step-badge" class="tutorial-badge">🎓 Tuto 1/5</span>
@@ -2560,16 +2686,16 @@ body.is-mobile .controls-summary {
         </div>
       </div>
 
-      <!-- Chat maritime multijoueur (repliable) -->
-      <div id="mp-chat-box" class="wood-panel mp-chat-box">
+      <!-- Chat maritime multijoueur (replié par défaut sur PC & Mobile) -->
+      <div id="mp-chat-box" class="wood-panel mp-chat-box collapsed">
         <div class="mp-chat-head">
-          <span>💬 Chat Maritime</span>
-          <button id="btn-chat-toggle" type="button" class="mp-chat-toggle" title="Réduire / Ouvrir le chat">▾</button>
+          <span>💬</span>
+          <button id="btn-chat-toggle" type="button" class="mp-chat-toggle" title="Réduire / Ouvrir le chat">▸</button>
         </div>
         <div id="mp-chat-log" class="mp-chat-log"></div>
         <form id="mp-chat-form" class="mp-chat-form">
-          <input id="mp-chat-input" type="text" maxlength="220" placeholder="Message aux capitaines..." autocomplete="off" />
-          <button type="submit" class="btn btn-gold btn-xs">Envoyer</button>
+          <input id="mp-chat-input" type="text" maxlength="220" placeholder="Message..." autocomplete="off" />
+          <button type="submit" class="btn btn-gold btn-xs">OK</button>
         </form>
       </div>
 
@@ -2607,11 +2733,11 @@ body.is-mobile .controls-summary {
           <button id="btn-cannons" class="btn btn-primary" style="display:none;" title="Engager un combat naval en arène 2D (pleine mer)">⚔️ Engager le combat</button>
           <button id="btn-port-defenses" class="btn btn-gold" style="display:none;" title="Réparer et améliorer les fortifications de ce port">🛡️ Défenses</button>
           <button id="btn-claim-port" class="btn btn-gold" style="display:none;" title="Cette ville découverte est libre : revendiquez-la pour votre Royaume !">🏴 Revendiquer</button>
-          <button id="btn-toggle-scene" class="btn btn-primary">⛵ Prendre la Mer</button>
-          <button id="btn-routes" class="btn btn-sea" title="Créer des Lignes Commerciales automatiques entre villes (L)">🚢 Lignes (0)</button>
-          <button id="btn-multiplayer" class="btn btn-sea" title="Capitaines en ligne, batailles &amp; événements (P)">🌐 <span id="mp-btn-label">En ligne (1)</span></button>
-          <button id="btn-missions" class="btn btn-gold" title="Expéditions d'exploration & Missions (J)">🎯 Missions (0/18)</button>
-          <button id="btn-ledger" class="btn" title="Planisphère & Livre de comptes (M ou Tab)">🌍 Carte (M)</button>
+          <button id="btn-toggle-scene" class="btn btn-primary">⛵ Mer</button>
+          <button id="btn-routes" class="btn btn-sea" title="Lignes commerciales automatiques (L)">🚢 Lignes</button>
+          <button id="btn-multiplayer" class="btn btn-sea" title="Capitaines en ligne, batailles &amp; événements (P)">🌐 <span id="mp-btn-label">1</span></button>
+          <button id="btn-missions" class="btn btn-gold" title="Expéditions &amp; Missions (J)">🎯 Missions</button>
+          <button id="btn-ledger" class="btn" title="Planisphère &amp; Livre de comptes (M)">🌍 Carte</button>
           <button id="btn-mobile-drawer" type="button" class="btn mobile-only" title="Menu rapide mobile">☰ Menu</button>
           <button id="btn-pause" class="btn" title="Menu, Sauvegarde & Sprites (Échap)">⚙️</button>
           <button id="btn-mute" class="btn" title="Activer / couper le son">🔊</button>
@@ -2961,11 +3087,13 @@ body.is-mobile .controls-summary {
   </div>
 
   <script>
-(function(){
-// === worldgeo.js ===
+(() => {
+
+// --- src/worldgeo.js ---
 // ============================================================================
 // TRAITS DE CÔTE RÉELS — NATURAL EARTH 1:50m (SIMPLIFIÉS DOUGLAS-PEUCKER)
 // ============================================================================
+
 const NE_WORLD_POLYS = [
   [[180.0,-16.17],[179.56,-16.64],[179.57,-16.75],[179.93,-16.52],[179.93,-16.74],[179.2,-16.71],[178.71,-16.98],[178.5,-16.79],[178.58,-16.62]],
   [[143.18,-11.95],[143.11,-12.3],[143.4,-12.64],[143.76,-14.35],[143.96,-14.46],[144.47,-14.23],[145.29,-14.94],[145.43,-16.41],[145.91,-16.91],[146.13,-17.64],[146.03,-18.27],[146.33,-18.55],[146.38,-18.98],[147.14,-19.39],[147.42,-19.38],[147.74,-19.77],[148.76,-20.29],[148.88,-20.48],[148.68,-20.58],[149.45,-21.58],[149.7,-22.44],[149.97,-22.55],[150.02,-22.17],[150.54,-22.56],[150.62,-22.37],[150.84,-23.46],[151.83,-24.12],[152.91,-25.43],[152.92,-25.69],[153.16,-25.96],[153.12,-27.19],[153.62,-28.67],[153.03,-30.56],[152.94,-31.43],[152.47,-32.44],[151.81,-32.9],[151.29,-33.58],[151.28,-33.93],[150.87,-34.5],[150.8,-35.01],[150.2,-35.83],[149.93,-37.53],[149.48,-37.77],[147.88,-37.93],[146.86,-38.66],[146.22,-38.73],[146.34,-38.89],[146.47,-38.84],[146.4,-39.15],[146.16,-38.87],[145.94,-38.9],[145.79,-38.67],[145.4,-38.54],[145.54,-38.39],[145.48,-38.24],[144.96,-38.5],[144.72,-38.34],[144.91,-38.34],[145.12,-38.09],[144.89,-37.9],[144.4,-38.14],[144.67,-38.21],[143.54,-38.82],[142.46,-38.39],[141.42,-38.36],[140.39,-37.9],[139.78,-37.25],[139.86,-36.66],[139.73,-36.37],[138.97,-35.58],[139.29,-35.61],[139.28,-35.38],[138.52,-35.64],[138.18,-35.61],[138.51,-35.02],[138.09,-34.17],[137.69,-35.14],[136.88,-35.24],[137.01,-34.92],[137.39,-34.91],[137.49,-34.16],[137.93,-33.58],[137.85,-33.2],[137.99,-33.09],[137.78,-32.58],[137.79,-32.82],[137.24,-33.63],[136.43,-34.03],[135.89,-34.66],[135.97,-34.98],[135.65,-34.94],[135.12,-34.59],[135.45,-34.58],[135.22,-33.96],[134.72,-33.26],[134.3,-33.17],[134.1,-32.75],[134.23,-32.55],[133.67,-32.21],[132.76,-31.96],[132.21,-32.01],[131.14,-31.5],[128.95,-31.7],[127.32,-32.26],[125.92,-32.3],[124.24,-33.02],[123.51,-33.92],[122.15,-33.99],[121.41,-33.83],[119.85,-33.97],[119.45,-34.37],[118.9,-34.48],[117.86,-35.05],[116.52,-34.99],[115.01,-34.26],[114.99,-33.52],[115.36,-33.64],[115.68,-33.19],[115.7,-31.69],[115.08,-30.56],[114.86,-29.14],[114.17,-28.08],[114.03,-27.35],[113.18,-26.18],[113.32,-26.24],[113.36,-26.08],[113.58,-26.56],[113.84,-26.5],[113.45,-25.6],[113.71,-25.83],[113.72,-26.13],[113.85,-26.01],[113.99,-26.32],[114.22,-26.29],[114.21,-25.85],[113.42,-24.44],[113.49,-23.87],[113.76,-23.42],[113.68,-22.64],[114.02,-21.88],[114.12,-21.83],[114.14,-22.48],[114.71,-21.82],[116.71,-20.65],[117.41,-20.72],[118.75,-20.26],[119.1,-20.0],[119.59,-20.04],[121.0,-19.6],[121.34,-19.32],[121.83,-18.48],[122.35,-18.11],[122.15,-17.55],[122.26,-17.14],[122.97,-16.44],[123.56,-17.52],[123.59,-17.03],[123.83,-17.12],[123.87,-16.92],[123.49,-16.49],[123.61,-16.22],[123.86,-16.38],[124.04,-16.26],[124.77,-16.4],[124.4,-16.3],[124.65,-15.87],[124.5,-15.97],[124.38,-15.76],[124.44,-15.49],[124.69,-15.27],[125.06,-15.44],[124.84,-15.16],[125.04,-15.0],[125.36,-15.12],[125.18,-14.71],[125.58,-14.48],[125.63,-14.26],[125.66,-14.53],[125.82,-14.47],[125.89,-14.62],[126.02,-14.49],[126.05,-13.98],[126.26,-14.16],[126.4,-14.02],[126.57,-14.16],[126.9,-13.74],[127.46,-14.03],[128.2,-14.75],[128.07,-15.33],[128.25,-15.3],[128.18,-15.04],[128.58,-14.77],[129.06,-14.88],[129.22,-15.16],[129.27,-14.87],[129.63,-15.14],[129.64,-14.85],[129.85,-14.83],[129.38,-14.39],[129.84,-13.57],[130.26,-13.3],[130.17,-12.96],[130.62,-12.65],[130.62,-12.43],[130.87,-12.56],[130.87,-12.37],[131.29,-12.07],[131.44,-12.28],[132.25,-12.19],[132.41,-12.3],[132.71,-12.12],[132.67,-11.65],[131.82,-11.3],[131.96,-11.18],[132.16,-11.31],[132.33,-11.22],[132.68,-11.51],[132.96,-11.41],[133.19,-11.71],[134.42,-12.05],[134.73,-11.98],[135.03,-12.19],[135.92,-11.83],[135.7,-12.21],[136.01,-12.19],[136.08,-12.42],[136.26,-12.43],[136.27,-12.13],[136.54,-11.96],[136.95,-12.35],[136.54,-12.78],[136.46,-13.23],[136.29,-13.14],[135.93,-13.3],[135.95,-13.93],[135.41,-14.76],[135.45,-14.92],[136.29,-15.57],[136.7,-15.69],[136.78,-15.89],[137.7,-16.23],[138.25,-16.72],[139.01,-16.9],[139.25,-17.33],[140.04,-17.7],[140.51,-17.62],[140.83,-17.41],[141.41,-16.07],[141.63,-15.06],[141.47,-13.8],[141.61,-12.94],[141.93,-12.74],[141.69,-12.35],[141.87,-11.98],[141.96,-12.05],[142.17,-10.95],[142.46,-10.71],[142.78,-11.12],[142.87,-11.82]],
@@ -3203,18 +3331,23 @@ const NE_WORLD_POLYS = [
 ];
 
 
-// === config.js ===
+
+// --- src/config.js ---
 // ============================================================================
 // CONFIGURATION MONDIALE — 34 PORTS, 3 NATIONS, TERRA INCOGNITA & CARTE 18000px
 // ============================================================================
+
+
 const ASSETS = {
   caravelle_sans_voiles: { src: null, img: null, loaded: false, rotationOffset: Math.PI / 2 },
   caravelle_avec_voiles: { src: null, img: null, loaded: false, rotationOffset: Math.PI / 2 },
   navigateur_sheet:      { src: null, img: null, loaded: false, layout: 'horizontal', frameOrder: ['down', 'up', 'left', 'right'] },
   carte_port_ocean:      { src: null, img: null, loaded: false },
 };
+
 const CREATOR_EMAIL = ''; // Mets ton adresse Gmail ici pour pré-remplir le bouton « Envoyer un message » !
 const PC_SERVER_URL = 'https://compagnie-des-indes.onrender.com';
+
 function getSharedServerUrl() {
   try {
     if (typeof window !== 'undefined' && window.location) {
@@ -3225,6 +3358,7 @@ function getSharedServerUrl() {
   } catch {}
   return PC_SERVER_URL;
 }
+
 function loadAssets(onUpdate) {
   Object.keys(ASSETS).forEach((key) => {
     const entry = ASSETS[key];
@@ -3235,6 +3369,7 @@ function loadAssets(onUpdate) {
     img.src = entry.src;
   });
 }
+
 function loadCustomAssetFile(key, file, onDone) {
   const entry = ASSETS[key];
   if (!entry || !file) return;
@@ -3251,6 +3386,7 @@ function loadCustomAssetFile(key, file, onDone) {
 // ============================================================================
 // 3 NATIONS DE DÉPART (FRANCE, ANGLETERRE, ESPAGNE)
 // ============================================================================
+
 const STARTING_NATIONS = [
   {
     id: 'france',
@@ -3295,11 +3431,13 @@ const STARTING_NATIONS = [
     bonusText: 'Port : Cadix (Séville) • 400 Écus • Route courte vers les Canaries.',
   },
 ];
+
 const NATIONS_BY_ID = Object.fromEntries(STARTING_NATIONS.map((n) => [n.id, n]));
 
 // ============================================================================
 // PUISSANCES DIPLOMATIQUES (ALLIANCES COMMERCIALES & GUERRES)
 // ============================================================================
+
 const DIPLOMACY_POWERS = [
   {
     id: 'france',
@@ -3342,6 +3480,7 @@ const DIPLOMACY_POWERS = [
     patrol: { name: 'Caraque de Lisbonne', lon: -11.2, lat: 38.6, rLon: 1.4, rLat: 1.0, phase: 5.0 },
   },
 ];
+
 const DIPLOMACY_BY_ID = Object.fromEntries(DIPLOMACY_POWERS.map((p) => [p.id, p]));
 
 // ============================================================================
@@ -3349,6 +3488,7 @@ const DIPLOMACY_BY_ID = Object.fromEntries(DIPLOMACY_POWERS.map((p) => [p.id, p]
 // ============================================================================
 // Au début de la partie, seule 'europe' est révélée. Toutes les autres régions
 // sont grisées jusqu'à l'accomplissement de leur Mission d'Exploration !
+
 const WORLD_REGIONS = {
   europe: {
     id: 'europe',
@@ -3410,10 +3550,12 @@ const WORLD_REGIONS = {
     ],
   },
 };
+
 function isRegionUnlocked(state, regionId) {
   if (regionId === 'europe') return true;
   return Boolean(state?.unlockedRegions?.[regionId]);
 }
+
 function isPointRevealed(state, lon, lat) {
   if (!state?.unlockedRegions) return true;
   for (const [id, reg] of Object.entries(WORLD_REGIONS)) {
@@ -3428,29 +3570,35 @@ function isPointRevealed(state, lon, lat) {
 // ============================================================================
 // PROJECTION DE MERCATOR MONDIALE AGRANDIE (10800 x 4500)
 // ============================================================================
+
 const GEO_BOUNDS = { minLon: -180.0, maxLon: 180.0, minLat: -58.0, maxLat: 62.0 };
 const SEA_WORLD = { width: 18000, height: 7500 }; // 50 px / degré lon — vastes océans !
+
 function mercatorY(latDeg) {
   const rad = (latDeg * Math.PI) / 180;
   return Math.log(Math.tan(Math.PI / 4 + rad / 2));
 }
 const MERC_MIN_Y = mercatorY(GEO_BOUNDS.minLat);
 const MERC_MAX_Y = mercatorY(GEO_BOUNDS.maxLat);
+
 function wrapLon(lon) {
   let l = lon;
   while (l > 180) l -= 360;
   while (l < -180) l += 360;
   return l;
 }
+
 function wrapWorldX(x) {
   return ((x % SEA_WORLD.width) + SEA_WORLD.width) % SEA_WORLD.width;
 }
+
 function shortestDeltaX(fromX, toX) {
   let dx = toX - fromX;
   if (dx > SEA_WORLD.width / 2) dx -= SEA_WORLD.width;
   if (dx < -SEA_WORLD.width / 2) dx += SEA_WORLD.width;
   return dx;
 }
+
 function geoToWorld(lon, lat) {
   const x = ((lon - GEO_BOUNDS.minLon) / 360.0) * SEA_WORLD.width;
   const clampedLat = Math.max(GEO_BOUNDS.minLat, Math.min(GEO_BOUNDS.maxLat, lat));
@@ -3458,6 +3606,7 @@ function geoToWorld(lon, lat) {
   const y = ((MERC_MAX_Y - my) / (MERC_MAX_Y - MERC_MIN_Y)) * SEA_WORLD.height;
   return [Math.round(x * 10) / 10, Math.round(y * 10) / 10];
 }
+
 function worldToGeo(x, y) {
   const wx = wrapWorldX(x);
   const lon = GEO_BOUNDS.minLon + (wx / SEA_WORLD.width) * 360.0;
@@ -3465,6 +3614,7 @@ function worldToGeo(x, y) {
   const lat = ((2 * Math.atan(Math.exp(my)) - Math.PI / 2) * 180) / Math.PI;
   return { lon, lat };
 }
+
 function haversineNM(lon1, lat1, lon2, lat2) {
   const R_NM = 3440.065;
   const toRad = Math.PI / 180;
@@ -3473,11 +3623,13 @@ function haversineNM(lon1, lat1, lon2, lat2) {
   const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * toRad) * Math.cos(lat2 * toRad) * Math.sin(dLon / 2) ** 2;
   return 2 * R_NM * Math.asin(Math.min(1, Math.sqrt(a)));
 }
+
 function pixelsPerNM(latDeg) {
   const pxPerDegLon = SEA_WORLD.width / 360.0; // 50 px/deg
   const cosLat = Math.max(0.32, Math.cos((latDeg * Math.PI) / 180));
   return pxPerDegLon / (60 * cosLat);
 }
+
 function formatCoord(val, posHem, negHem) {
   const hem = val >= 0 ? posHem : negHem;
   const abs = Math.abs(val);
@@ -3485,14 +3637,17 @@ function formatCoord(val, posHem, negHem) {
   const min = Math.floor((abs - deg) * 60);
   return `${deg}°${String(min).padStart(2, '0')}' ${hem}`;
 }
+
 function formatGeoPosition(lon, lat) {
   return `${formatCoord(lat, 'N', 'S')}, ${formatCoord(lon, 'E', 'O')}`;
 }
+
 function formatBearing(angleRad) {
   const deg = Math.round(((angleRad * 180) / Math.PI + 90 + 360) % 360);
   const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'];
   return `${String(deg).padStart(3, '0')}° ${dirs[Math.round(deg / 45) % 8]}`;
 }
+
 function getPrevailingWind(lon, lat, timePhase = 0, monthIndex = 3) {
   const drift = Math.sin(timePhase * 0.08 + lon * 0.04) * 0.22;
   if (lat >= 35) return { zone: 'Vents d’Ouest (Nord)', angle: -0.15 + drift, knots: 17 + Math.sin(timePhase * 0.1 + lat * 0.1) * 4 };
@@ -3514,6 +3669,7 @@ function getPrevailingWind(lon, lat, timePhase = 0, monthIndex = 3) {
   if (lat >= -35) return { zone: 'Calmes subtropicaux S', angle: -0.7 + Math.sin(timePhase * 0.13 + lon * 0.06) * 1.0, knots: 8.5 + Math.cos(timePhase * 0.1) * 3 };
   return { zone: 'Quarantièmes Rugissants', angle: 0.12 + drift * 0.5, knots: 23 + Math.sin(timePhase * 0.12 + lon * 0.05) * 5 };
 }
+
 function getOceanCurrent(lon, lat) {
   if (lon > -82 && lon < -20 && lat > 24 && lat < 45) {
     const dist = Math.abs(lat - (25 + ((lon + 82) / 62) * 18));
@@ -3530,6 +3686,7 @@ function getOceanCurrent(lon, lat) {
 // ============================================================================
 // 9 MARCHANDISES HISTORIQUES
 // ============================================================================
+
 const GOODS = [
   { id: 'vin',    name: 'Vin de Bordeaux',   basePrice: 24,  weight: 1, icon: '🍷', category: 'Europe' },
   { id: 'ble',    name: 'Blé & Farine',      basePrice: 14,  weight: 1, icon: '🌾', category: 'Europe' },
@@ -3542,6 +3699,7 @@ const GOODS = [
   { id: 'or',     name: 'Or & Argent',       basePrice: 125, weight: 1, icon: '🪙', category: 'Trésors' },
 ];
 const GOODS_BY_ID = Object.fromEntries(GOODS.map((g) => [g.id, g]));
+
 const SHIP_CLASSES = [
   {
     id: 'barque', role: 'starter', blueprint: 'caravel_lateen', roleLabel: 'Caravelle Latine', name: 'La Niña (1492) — Caravelle Latine', cost: 0,
@@ -3688,12 +3846,15 @@ const SHIP_CLASSES = [
     description: 'Citadelle royale suprême à 3 batteries (104 canons) : l’objectif ultime des plus grands amiraux.',
   },
 ];
+
 function getShipTierMultiplier(tier = 1) {
   return +(1 + (Math.max(1, Number(tier) || 1) - 1) * 0.65).toFixed(2);
 }
+
 function getShipTradeInValue(currentShipClass) {
   return Math.round(((currentShipClass && currentShipClass.cost) || 0) * 0.5);
 }
+
 function renderShipBlueprintSvg(s, nationId = 'france', { realScale = false, width = 360, height = 166 } = {}) {
   if (!s) return '';
   const W = width;
@@ -3925,6 +4086,7 @@ const PORT_DEFENSE_TIERS = [
   { level: 3, name: 'Citadelle XVIᵉ',      fortCount: 3, hpPerFort: 200, cannonsPerFort: 5, upgradeCost: 1200 },
   { level: 4, name: 'Forteresse royale',   fortCount: 4, hpPerFort: 240, cannonsPerFort: 6, upgradeCost: 0 },
 ];
+
 const CONVOY_SHIP_TYPES = [
   { id: 'barque_conv', name: 'Barque de Convoi', cost: 420, capacity: 28, speedKnots: 7.4, escortPower: 1, desc: 'Petit convoi bon marché pour relier deux ports proches.' },
   { id: 'caravelle_conv', name: 'Caravelle de Ligne', cost: 1050, capacity: 65, speedKnots: 9.2, escortPower: 2, desc: 'Rapide et rentable sur les routes européennes et africaines.' },
@@ -4029,17 +4191,21 @@ const RAW_PORTS = [
   { id:'lima', name:'Callao (Lima)', regionId:'pacific_south', continent:'Amériques', region:'Côte du Pérou', lon:-77.35, lat:-12.15, launchLon:-78.35, launchLat:-12.20, dockRadius:38, flagColor:'#94a3b8', roofColor:'#b56e35', quayTint:'#dcc69e', climate:'volcanic', description:'Débouché de l’argent des Andes sur la Mer du Sud.', priceBias:{vin:1.58,ble:1.26,draps:1.56,bois:1.18,sucre:0.82,epices:1.08,the:1.12,soie:1.58,or:0.48}, stockBase:{vin:6,ble:16,draps:8,bois:18,sucre:26,epices:14,the:12,soie:6,or:52} },
   { id:'valparaiso', name:'Valparaíso', regionId:'pacific_south', continent:'Amériques', region:'Chili (Porte de Magellan)', lon:-71.95, lat:-33.05, launchLon:-72.90, launchLat:-33.10, dockRadius:36, flagColor:'#94a3b8', roofColor:'#9e5332', quayTint:'#d4c2a1', climate:'volcanic', description:'Dernière escale pacifique avant le détroit de Magellan.', priceBias:{vin:1.18,ble:0.92,draps:1.48,bois:0.96,sucre:1.06,epices:1.24,the:1.20,soie:1.52,or:0.64}, stockBase:{vin:20,ble:34,draps:10,bois:28,sucre:18,epices:12,the:10,soie:6,or:34} },
 ];
+
 const PORTS = RAW_PORTS.map((p) => {
   const [x, y] = geoToWorld(p.lon, p.lat);
   const [launchX, launchY] = geoToWorld(p.launchLon, p.launchLat);
   const initialOwner = EUROPEAN_OWNERS[p.id] || 'unclaimed';
   return { ...p, x, y, launchX, launchY, initialOwner };
 });
+
 const PORTS_BY_ID = Object.fromEntries(PORTS.map((p) => [p.id, p]));
+
 function getPortOwner(state, portId) {
   if (state?.portOwners && state.portOwners[portId]) return state.portOwners[portId];
   return PORTS_BY_ID[portId]?.initialOwner || 'unclaimed';
 }
+
 function getPortOwnerMeta(ownerId) {
   if (ownerId === 'france') return { flag: '🇫🇷', name: 'France', color: '#2563eb' };
   if (ownerId === 'angleterre') return { flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', name: 'Angleterre', color: '#dc2626' };
@@ -4047,6 +4213,7 @@ function getPortOwnerMeta(ownerId) {
   if (ownerId === 'independent') return { flag: '🏛️', name: 'Cité Libre', color: '#d97706' };
   return { flag: '🏳️', name: 'Non revendiquée', color: '#cbd5e1' };
 }
+
 function drawNationFlag(ctx, x, y, w, h, ownerId, wavePhase = 0) {
   ctx.save();
   const dy = Math.sin(wavePhase) * Math.min(2.2, h * 0.14);
@@ -4108,6 +4275,7 @@ function drawNationFlag(ctx, x, y, w, h, ownerId, wavePhase = 0) {
   ctx.stroke();
   ctx.restore();
 }
+
 function getNationFlagSvg(ownerId, w = 22) {
   const h = Math.round(w * 0.66);
   const s = `width="${w}" height="${h}" viewBox="0 0 30 20" style="vertical-align:-2px;border-radius:2px;box-shadow:0 1px 2px rgba(0,0,0,0.45);display:inline-block;flex-shrink:0;"`;
@@ -4138,6 +4306,7 @@ function inferLandRegion(lon, lat) {
   }
   return 'europe';
 }
+
 const LANDMASSES = NE_WORLD_POLYS.map((geo, idx) => {
   const points = geo.map(([lon, lat]) => geoToWorld(lon, lat));
   let minX = Infinity;
@@ -4169,6 +4338,7 @@ const LANDMASSES = NE_WORLD_POLYS.map((geo, idx) => {
     maxY,
   };
 });
+
 const CONTINENT_LABELS = [
   { text: 'EUROPE', regionId: 'europe', lon: 10, lat: 50.5 },
   { text: 'AFRIQUE', regionId: 'west_africa', lon: 19, lat: 6 },
@@ -4178,6 +4348,7 @@ const CONTINENT_LABELS = [
   { text: 'AMÉRIQUE DU NORD', regionId: 'americas_north', lon: -100, lat: 42 },
   { text: 'AMÉRIQUE DU SUD', regionId: 'south_africa', lon: -58, lat: -14 },
 ].map((c) => ({ ...c, pos: geoToWorld(c.lon, c.lat) }));
+
 const SEA_LABELS = [
   { text: 'OCÉAN ATLANTIQUE NORD', lon: -42, lat: 31.5, size: 34, regionId: 'west_africa' },
   { text: 'OCÉAN ATLANTIQUE SUD', lon: -16, lat: -22.0, size: 34, regionId: 'south_africa' },
@@ -4191,6 +4362,7 @@ const SEA_LABELS = [
   { text: 'CAP DE BONNE-ESPÉRANCE', lon: 19.0, lat: -38.5, size: 16, regionId: 'south_africa' },
   { text: 'DÉTROIT DE MAGELLAN', lon: -68.0, lat: -56.5, size: 16, regionId: 'pacific_south' },
 ];
+
 const RUMORS = [
   '« Les terres grises sur votre carte sont des Terres Inconnues : acceptez une Mission d’Exploration (🎯) et naviguez vers la balise dorée pour les cartographier ! »',
   '« Méfiez-vous des navires pirates à pavillon noir : si vous passez trop près, ils vous prennent en chasse ! Utilisez le vent ou vos canons. »',
@@ -4198,16 +4370,20 @@ const RUMORS = [
   '« Les Barbaresques écument le détroit de Gibraltar et les flibustiers rôdent autour de Cuba et Carthagène ! »',
   '« Les navires de guerre ne peuvent pas accoster dans les ports ennemis : approchez-vous pour lancer un siège et détruire les défenses côtières ! »',
 ];
+
 const MONTHS_FR = [
   'Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin',
   'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre',
 ];
 
 
-// === maptiles.js ===
+
+// --- src/maptiles.js ---
 // ============================================================================
 // MOTEUR DE TUILES CARTOGRAPHIQUES WEB MERCATOR (SATELLITE HD, RELIEF, PLAN)
 // ============================================================================
+
+
 const MAP_STYLES = {
   satellite: {
     id: 'satellite',
@@ -4393,7 +4569,8 @@ function drawMapTiles(ctx, styleId, bounds, scaleX, maxZoomCap = 8) {
 }
 
 
-// === multiplayer.js ===
+
+// --- src/multiplayer.js ---
 // ============================================================================
 // CLIENT MULTIJOUEUR WEBSOCKET — NAVIGATION, CHAT, COLONIES & DUELS PvP
 // ============================================================================
@@ -4433,6 +4610,7 @@ function mpResolveHttpBase(customUrl = '') {
   }
   return '';
 }
+
 class MultiplayerClient {
   constructor(callbacks = {}) {
     this.cb = callbacks;
@@ -4949,10 +5127,12 @@ class MultiplayerClient {
 }
 
 
-// === audio.js ===
+
+// --- src/audio.js ---
 // ============================================================================
 // AMBIANCE SONORE PROCÉDURALE (Web Audio API — zéro dépendance externe)
 // ============================================================================
+
 class AudioManager {
   constructor() {
     this.ctx = null;
@@ -5232,14 +5412,17 @@ class AudioManager {
 }
 
 
-// === economy.js ===
+
+// --- src/economy.js ---
 // ============================================================================
 // ÉCONOMIE, EXPÉDITIONS D'EXPLORATION (DÉBLOCAGE CARTE), PIRATES & MISSIONS
 // ============================================================================
 
+
 // ============================================================================
 // 6 GRANDES EXPÉDITIONS D'EXPLORATION (DÉBLOQUENT LA CARTE GRISÉE)
 // ============================================================================
+
 const EXPLORATION_EXPEDITIONS = [
   {
     id: 'exp_west_africa',
@@ -5315,6 +5498,7 @@ const EXPLORATION_EXPEDITIONS = [
 // ============================================================================
 // 10 MISSIONS SUPPLÉMENTAIRES (CORSAIRES, DIPLOMATIE, COMPAGNIE, TOUR DU MONDE)
 // ============================================================================
+
 const MISSIONS_CATALOG = [
   {
     id: 'm_europe_trade',
@@ -5461,12 +5645,14 @@ const MISSIONS_CATALOG = [
     progressText: (s) => `${Object.keys(s.unlockedRegions || {}).length}/7 régions • ${Math.round(s.stats.totalNM || 0)} / 20 000 NM`,
   },
 ];
+
 function canStartExpedition(state, exp) {
   if (state.unlockedRegions?.[exp.unlockRegion]) return false;
   const reqOk = Boolean(state.unlockedRegions?.[exp.requires]);
   const altOk = exp.altRequires ? Boolean(state.unlockedRegions?.[exp.altRequires]) : false;
   return reqOk || altOk;
 }
+
 function checkExplorationUnlock(state, lon, lat) {
   const unlockedNow = [];
   for (const exp of EXPLORATION_EXPEDITIONS) {
@@ -5498,6 +5684,7 @@ function checkExplorationUnlock(state, lon, lat) {
   }
   return unlockedNow;
 }
+
 function evaluateMissions(state) {
   if (!state.completedMissions) state.completedMissions = {};
   if (!state.visitedPorts) state.visitedPorts = { [state.currentPortId]: true };
@@ -5519,6 +5706,7 @@ function evaluateMissions(state) {
 // ============================================================================
 // CRÉATION D'UNE PARTIE AVEC NOM DU CAPITAINE & PAYS (FRANCE/ANGLETERRE/ESPAGNE)
 // ============================================================================
+
 function createInitialState(captainName = 'Jean-Baptiste', nationId = 'france') {
   const nation = NATIONS_BY_ID[nationId] || NATIONS_BY_ID.france;
   const homePort = PORTS_BY_ID[nation.homePortId] || PORTS_BY_ID.la_rochelle;
@@ -5659,6 +5847,7 @@ function canShipDockAtPort(state, portId) {
     owner,
   };
 }
+
 function getPortDefenseTier(level = 1) {
   const idx = Math.max(0, Math.min(PORT_DEFENSE_TIERS.length - 1, Math.round(level) - 1));
   return PORT_DEFENSE_TIERS[idx];
@@ -5679,6 +5868,7 @@ function buildFortsForLevel(level, keepRatio = 1.0) {
   }
   return forts;
 }
+
 function ensurePortDefense(state, portId) {
   if (!state.portDefenses) state.portDefenses = {};
   let def = state.portDefenses[portId];
@@ -5691,6 +5881,7 @@ function ensurePortDefense(state, portId) {
   }
   return def;
 }
+
 function getPortDefenseSummary(state, portId) {
   const def = ensurePortDefense(state, portId);
   const tier = getPortDefenseTier(def.level);
@@ -5716,6 +5907,7 @@ function getPortDefenseSummary(state, portId) {
     totalCannons,
   };
 }
+
 function repairPortDefenses(state, portId) {
   const owner = getPortOwner(state, portId);
   if (owner !== state.nationId) {
@@ -5732,6 +5924,7 @@ function repairPortDefenses(state, portId) {
   addLog(state, `🛡️ Défenses de ${PORTS_BY_ID[portId]?.name || portId} réparées (-${sum.repairCost} Écus).`);
   return { ok: true, cost: sum.repairCost, defense: def };
 }
+
 function upgradePortDefenses(state, portId) {
   const owner = getPortOwner(state, portId);
   if (owner !== state.nationId) {
@@ -5771,13 +5964,16 @@ function getCargoDraftRatio(state) {
 function canTradeWithPort(state, portId) {
   return { ok: true, status: 'open', ownerId: getPortOwner(state, portId) };
 }
+
 function getShipClass(state) {
   return SHIP_CLASSES[state.shipClassIndex] || SHIP_CLASSES[0];
 }
+
 function getEffectiveMaxKnots(state) {
   const sc = getShipClass(state);
   return sc.maxKnots + (state.ship?.sailUpgradeLevel || 0) * 0.85;
 }
+
 function getCargoWeight(cargoObj) {
   let total = 0;
   for (const [id, qty] of Object.entries(cargoObj)) {
@@ -5785,9 +5981,11 @@ function getCargoWeight(cargoObj) {
   }
   return total;
 }
+
 function getFreeCargoSpace(state) {
   return Math.max(0, state.ship.cargoCapacity - getCargoWeight(state.ship.cargo));
 }
+
 function getCompanyRank(reputation) {
   if (reputation >= 500) return 'Amiral des Sept Mers';
   if (reputation >= 260) return 'Grand Amiral des Indes';
@@ -5796,9 +5994,11 @@ function getCompanyRank(reputation) {
   if (reputation >= 30) return 'Marchand Hauturier';
   return 'Capitaine Débutant';
 }
+
 function formatDate(state) {
   return `${state.dayOfMonth} ${MONTHS_FR[state.monthIndex]} ${state.year}`;
 }
+
 function addLog(state, message) {
   state.log.unshift(`${formatDate(state)} — ${message}`);
   if (state.log.length > 50) state.log.pop();
@@ -5807,6 +6007,7 @@ function addLog(state, message) {
 // ============================================================================
 // SAISONS, ASSURANCE MARITIME & TUTORIEL DU PREMIER VOYAGE
 // ============================================================================
+
 function getSeasonInfo(monthIndex = 0) {
   const m = ((Number(monthIndex) || 0) % 12 + 12) % 12;
   if (m === 11 || m === 0 || m === 1) return { id: 'winter', label: 'Hiver', icon: '❄️', desc: 'Draps & épices +20 %' };
@@ -5821,10 +6022,12 @@ const SEASONAL_PRICE_MODIFIERS = {
   summer: { sucre: 1.12, soie: 1.10, epices: 0.92, draps: 0.90 },
   autumn: { vin: 0.85, ble: 0.85, epices: 1.08, or: 1.05 },
 };
+
 function getSeasonalPriceFactor(monthIndex, goodId) {
   const season = getSeasonInfo(monthIndex);
   return SEASONAL_PRICE_MODIFIERS[season.id]?.[goodId] ?? 1.0;
 }
+
 function getPortPrice(state, portId, goodId, mode = 'buy') {
   const port = PORTS_BY_ID[portId];
   const good = GOODS_BY_ID[goodId];
@@ -5843,6 +6046,7 @@ function getPortPrice(state, portId, goodId, mode = 'buy') {
   const spread = mode === 'buy' ? 1.03 : 0.97;
   return Math.max(5, Math.round(midPrice * spread * ownMult));
 }
+
 function getCargoEstimatedValue(state, portId = state?.currentPortId) {
   let total = 0;
   for (const [goodId, qty] of Object.entries(state?.ship?.cargo || {})) {
@@ -5851,6 +6055,7 @@ function getCargoEstimatedValue(state, portId = state?.currentPortId) {
   }
   return Math.round(total);
 }
+
 function getInsuranceQuote(state, portId = state?.currentPortId) {
   const insuredValue = getCargoEstimatedValue(state, portId);
   const owner = getPortOwner(state, portId);
@@ -5860,6 +6065,7 @@ function getInsuranceQuote(state, portId = state?.currentPortId) {
   const payout = Math.round(insuredValue * 0.70);
   return { insuredValue, rate, premium, payout };
 }
+
 function buyCargoInsurance(state, portId = state?.currentPortId) {
   const quote = getInsuranceQuote(state, portId);
   if (quote.insuredValue <= 0) return { ok: false, reason: 'Votre cale est vide : chargez des marchandises avant d’assurer.' };
@@ -5882,6 +6088,7 @@ function buyCargoInsurance(state, portId = state?.currentPortId) {
   addLog(state, `🛡️ Assurance maritime souscrite (-${quote.premium} Écus, indemnisation 70 % : ${quote.payout} Écus).`);
   return { ok: true, insurance: state.cargoInsurance, ...quote };
 }
+
 function claimCargoInsurance(state) {
   const ins = state?.cargoInsurance;
   if (!ins || !ins.payout) return { ok: false, payout: 0 };
@@ -5891,6 +6098,7 @@ function claimCargoInsurance(state) {
   addLog(state, `🛡️ Assurance maritime versée : +${payout} Écus remboursés (70 % de la cargaison).`);
   return { ok: true, payout };
 }
+
 function ensureShipAmmo(state) {
   if (!state.ship) return { boulet: 60, chaine: 24, mitraille: 24 };
   if (!state.ship.ammo || typeof state.ship.ammo !== 'object') {
@@ -5902,6 +6110,7 @@ function ensureShipAmmo(state) {
   if (!Number.isFinite(a.mitraille)) a.mitraille = 24;
   return a;
 }
+
 function getAmmoRefillCost(state) {
   const a = ensureShipAmmo(state);
   const needB = Math.max(0, 60 - Math.floor(a.boulet));
@@ -5909,6 +6118,7 @@ function getAmmoRefillCost(state) {
   const needM = Math.max(0, 24 - Math.floor(a.mitraille));
   return { needB, needC, needM, cost: Math.ceil(needB * 0.5 + needC * 1.2 + needM * 1.2) };
 }
+
 function refillShipAmmo(state) {
   const info = getAmmoRefillCost(state);
   if (info.cost <= 0) return { ok: false, reason: 'Soute à munitions déjà pleine.' };
@@ -5918,11 +6128,13 @@ function refillShipAmmo(state) {
   addLog(state, `💣 Soute à munitions réapprovisionnée (-${info.cost} Écus).`);
   return { ok: true, cost: info.cost };
 }
+
 function getPortTaxRate(state, portId) {
   const owner = getPortOwner(state, portId);
   const base = owner === state.nationId ? 0.05 : owner === 'independent' || owner === 'unclaimed' ? 0.12 : 0.20;
   return (state.bounty || 0) > 0 ? Math.min(0.45, base * 2) : base;
 }
+
 const TUTORIAL_STEPS = [
   {
     id: 'buy',
@@ -5965,6 +6177,7 @@ const TUTORIAL_STEPS = [
     rewardRep: 15,
   },
 ];
+
 function ensureTutorial(state) {
   if (!state.tutorial || typeof state.tutorial !== 'object') {
     const startPortId = state.homePortId || state.currentPortId || 'la_rochelle';
@@ -5982,6 +6195,7 @@ function ensureTutorial(state) {
   if (!state.tutorial.rewarded) state.tutorial.rewarded = {};
   return state.tutorial;
 }
+
 function getCurrentTutorialStep(state) {
   const tut = ensureTutorial(state);
   if (!tut.active || tut.dismissed || tut.completed) return null;
@@ -5993,6 +6207,7 @@ function getCurrentTutorialStep(state) {
     : raw.desc;
   return { ...raw, desc, index: idx, total: TUTORIAL_STEPS.length };
 }
+
 function advanceTutorialAction(state, actionId) {
   const tut = ensureTutorial(state);
   if (!tut.active || tut.dismissed || tut.completed) return null;
@@ -6017,6 +6232,7 @@ function advanceTutorialAction(state, actionId) {
   }
   return { completed: false, step: cur, next: TUTORIAL_STEPS[tut.stepIndex], rewardGold, rewardRep };
 }
+
 function skipTutorialStep(state) {
   const tut = ensureTutorial(state);
   if (!tut.active || tut.completed) return null;
@@ -6028,11 +6244,13 @@ function skipTutorialStep(state) {
   }
   return { completed: false, next: TUTORIAL_STEPS[tut.stepIndex] };
 }
+
 function dismissTutorial(state) {
   const tut = ensureTutorial(state);
   tut.dismissed = true;
   tut.active = false;
 }
+
 function resetTutorial(state) {
   const home = state.currentPortId || state.homePortId || 'la_rochelle';
   const fallbackTarget = home === 'la_rochelle' ? 'lisbonne' : home === 'plymouth' ? 'la_rochelle' : 'lisbonne';
@@ -6047,6 +6265,7 @@ function resetTutorial(state) {
     rewarded: {},
   };
 }
+
 function getPriceAssessment(portId, goodId, price) {
   const good = GOODS_BY_ID[goodId];
   if (!good) return 'mid';
@@ -6055,6 +6274,7 @@ function getPriceAssessment(portId, goodId, price) {
   if (ratio >= 1.18) return 'high';
   return 'mid';
 }
+
 function ensureAllMarkets(state) {
   if (!state.markets || typeof state.markets !== 'object') state.markets = {};
   PORTS.forEach((port) => {
@@ -6077,6 +6297,7 @@ function ensureAllMarkets(state) {
     }
   });
 }
+
 function getBestSellPortForGood(state, fromPortId, goodId) {
   ensureAllMarkets(state);
   const fromPort = PORTS_BY_ID[fromPortId] || PORTS_BY_ID.la_rochelle;
@@ -6094,6 +6315,7 @@ function getBestSellPortForGood(state, fromPortId, goodId) {
   }
   return best;
 }
+
 function getTopTradeDeals(state, fromPortId, limit = 3) {
   ensureAllMarkets(state);
   const deals = [];
@@ -6108,6 +6330,7 @@ function getTopTradeDeals(state, fromPortId, limit = 3) {
   deals.sort((a, b) => b.score - a.score);
   return deals.slice(0, limit);
 }
+
 function buyGood(state, portId, goodId, quantity) {
   ensureAllMarkets(state);
   const access = canTradeWithPort(state, portId);
@@ -6144,6 +6367,7 @@ function buyGood(state, portId, goodId, quantity) {
   state.stats.tradesCompleted++;
   return { ok: true, qty: bought, total: totalCost, unitPrice: Math.round(totalCost / bought) };
 }
+
 function sellGood(state, portId, goodId, quantity) {
   ensureAllMarkets(state);
   const access = canTradeWithPort(state, portId);
@@ -6172,6 +6396,7 @@ function sellGood(state, portId, goodId, quantity) {
   state.stats.totalProfit += totalGain;
   return { ok: true, qty: actualQty, total: totalGain, unitPrice: Math.round(totalGain / actualQty), estProfit };
 }
+
 function sellAllCargo(state, portId) {
   let totalQty = 0;
   let totalGain = 0;
@@ -6189,6 +6414,7 @@ function sellAllCargo(state, portId) {
   if (totalQty <= 0) return { ok: false, reason: 'Votre cale est vide.' };
   return { ok: true, qty: totalQty, total: totalGain, sold };
 }
+
 function sellFromWarehouse(state, portId, goodId, quantity) {
   const held = state.warehouse[goodId] || 0;
   const market = state.markets[portId]?.[goodId];
@@ -6207,6 +6433,7 @@ function sellFromWarehouse(state, portId, goodId, quantity) {
   state.stats.totalProfit += totalGain;
   return { ok: true, qty: actualQty, total: totalGain, unitPrice: Math.round(totalGain / actualQty) };
 }
+
 function transferWarehouse(state, goodId, quantity, direction) {
   if (direction === 'toWarehouse') {
     const qty = Math.min(state.ship.cargo[goodId] || 0, quantity);
@@ -6278,6 +6505,7 @@ function refreshContracts(state, force = false) {
     });
   }
 }
+
 function fulfillContract(state, contractId) {
   const ct = state.contracts.find((c) => c.id === contractId && c.accepted && !c.completed);
   if (!ct) return { ok: false, reason: 'Contrat introuvable.' };
@@ -6310,6 +6538,7 @@ function fulfillContract(state, contractId) {
 // ============================================================================
 // REVENDICATION DES VILLES DÉCOUVERTES (COLONIES NON REVENDIQUÉES)
 // ============================================================================
+
 function countOwnedColonies(state) {
   let n = 0;
   for (const p of PORTS) {
@@ -6317,6 +6546,7 @@ function countOwnedColonies(state) {
   }
   return n;
 }
+
 function claimPort(state, portId, method = 'charter') {
   const port = PORTS_BY_ID[portId];
   if (!port) return { ok: false, reason: 'Port introuvable.' };
@@ -6355,6 +6585,7 @@ function claimPort(state, portId, method = 'charter') {
 // ============================================================================
 // LIGNES COMMERCIALES AUTOMATIQUES ENTRE VILLES (CONVOIS)
 // ============================================================================
+
 function getBestTradeGood(state, fromId, toId) {
   let bestId = GOODS[0].id;
   let bestMargin = -Infinity;
@@ -6369,6 +6600,7 @@ function getBestTradeGood(state, fromId, toId) {
   }
   return bestId;
 }
+
 function estimateTradeRouteProfit(state, portAId, portBId, goodAB, goodBA, shipTypeId) {
   const pA = PORTS_BY_ID[portAId];
   const pB = PORTS_BY_ID[portBId];
@@ -6388,6 +6620,7 @@ function estimateTradeRouteProfit(state, portAId, portBId, goodAB, goodBA, shipT
   const daysOneWay = Math.max(2, Math.round(distNM / (ship.speedKnots * 20)));
   return { legAB, legBA, roundTrip: legAB + legBA, daysRound: daysOneWay * 2, distNM };
 }
+
 function createTradeRoute(state, portAId, portBId, goodAB, goodBA, shipTypeId) {
   if (!state.tradeRoutes) state.tradeRoutes = [];
   if (portAId === portBId) return { ok: false, reason: 'Choisissez deux villes différentes.' };
@@ -6423,6 +6656,7 @@ function createTradeRoute(state, portAId, portBId, goodAB, goodBA, shipTypeId) {
   addLog(state, `🚢 Ligne commerciale créée : ${pA.name} ↔ ${pB.name} (${ship.name}).`);
   return { ok: true, route };
 }
+
 function deleteTradeRoute(state, routeId) {
   if (!state.tradeRoutes) return false;
   const idx = state.tradeRoutes.findIndex((r) => r.id === routeId);
@@ -6435,6 +6669,7 @@ function deleteTradeRoute(state, routeId) {
   addLog(state, `Ligne commerciale dissoute (${r.shipName}) : revente du navire +${refund} Écus.`);
   return refund;
 }
+
 function tickTradeRoutes(state, seaHours) {
   const notices = [];
   if (!state.tradeRoutes || state.tradeRoutes.length === 0 || seaHours <= 0) return notices;
@@ -6483,6 +6718,7 @@ function tickTradeRoutes(state, seaHours) {
   }
   return notices;
 }
+
 function advanceDay(state, atSea) {
   state.dayCount += 1;
   state.dayOfMonth += 1;
@@ -6575,6 +6811,7 @@ function advanceDay(state, atSea) {
 // ============================================================================
 // RENCONTRES PIRATES NOMMÉES & ÉVÉNEMENTS OCÉANIQUES
 // ============================================================================
+
 function buildPirateEvent(state, pirateName = 'Corsaire Barbaresque', difficulty = 1.0) {
   return {
     id: 'pirates',
@@ -6654,6 +6891,7 @@ function buildPirateEvent(state, pirateName = 'Corsaire Barbaresque', difficulty
     ],
   };
 }
+
 function rollSeaEvent(state, forceId = null, pirateName = null) {
   if (forceId === 'pirates') return buildPirateEvent(state, pirateName || 'Corsaire des Mers');
 
@@ -6749,15 +6987,20 @@ function rollSeaEvent(state, forceId = null, pirateName = null) {
 }
 
 
-// === player.js ===
+
+// --- src/player.js ---
 // ============================================================================
 // SCÈNE PORT — VILLE FORTIFIÉE (LA ROCHELLE / VAUBAN) & NAVIGATEUR 4 DIR.
 // ============================================================================
+
+
+
 const PORT_WORLD = {
   width: 1200,
   height: 760,
   quayBottomY: 500, // Au-dessous de Y=500 : bassin portuaire / océan
 };
+
 function createPortScene() {
   const buildings = [
     {
@@ -6870,6 +7113,7 @@ function createPortScene() {
     time: 0,
   };
 }
+
 function resetPlayerAtQuay(portScene) {
   portScene.player.x = 590;
   portScene.player.y = 385;
@@ -6877,6 +7121,7 @@ function resetPlayerAtQuay(portScene) {
   portScene.player.targetPoint = null;
   portScene.player.targetInteractId = null;
 }
+
 function getPortInteractables(portScene, state) {
   const isHome = state.currentPortId === state.homePortId;
   const list = portScene.buildings
@@ -6903,6 +7148,7 @@ function getPortInteractables(portScene, state) {
 
   return list;
 }
+
 function handlePortClick(portScene, state, worldX, worldY, onInteract) {
   const items = getPortInteractables(portScene, state);
   for (const item of items) {
@@ -6924,6 +7170,7 @@ function handlePortClick(portScene, state, worldX, worldY, onInteract) {
     portScene.player.targetInteractId = null;
   }
 }
+
 function updatePortScene(portScene, state, keys, dt, audio, onInteract) {
   portScene.time += dt;
   const p = portScene.player;
@@ -7022,6 +7269,7 @@ function collidesPort(x, y, portScene, state) {
 // ============================================================================
 // RENDU DE LA SCÈNE PORT (Fortifications La Rochelle + Sprites ou Procédural)
 // ============================================================================
+
 function getPortViewportTransform(canvas) {
   const scaleX = canvas.width / PORT_WORLD.width;
   const scaleY = canvas.height / PORT_WORLD.height;
@@ -7030,6 +7278,7 @@ function getPortViewportTransform(canvas) {
   const offsetY = (canvas.height - PORT_WORLD.height * scale) * 0.5;
   return { scale, offsetX, offsetY };
 }
+
 function renderPortScene(ctx, canvas, portScene, state) {
   const { scale, offsetX, offsetY } = getPortViewportTransform(canvas);
   const port = PORTS_BY_ID[state.currentPortId] || PORTS_BY_ID.la_rochelle;
@@ -7762,15 +8011,22 @@ function roundRect(ctx, x, y, w, h, r) {
 }
 
 
-// === ship.js ===
+
+// --- src/ship.js ---
 // ============================================================================
 // SCÈNE MER — COMBAT CLIC GAUCHE / ESPACE, TEMPÊTES, CONVOIS, VENT FLUIDE & TERRA INCOGNITA
 // ============================================================================
+
+
+
+
 const TIME_SCALES = [
   { id: 1,  label: '×1',  desc: 'Temps réel (1h/s)', hoursPerSec: 1.0 },
 ];
+
 const ENGAGE_RANGE_PX = 96;
 const JOIN_BATTLE_RANGE_PX = 240;
+
 function findNearbyActiveBattle(seaScene, range = JOIN_BATTLE_RANGE_PX) {
   const list = Array.isArray(seaScene?.activeBattles) ? seaScene.activeBattles : [];
   let best = null;
@@ -7802,6 +8058,7 @@ function getEstimatedGeo(seaScene, state) {
     isRough: Boolean(seaScene.inStorm),
   };
 }
+
 function getBattleEnvironment(_seaScene) {
   // Toutes les batailles navales se déroulent en pleine mer (100 % eau)
   return {
@@ -7821,6 +8078,7 @@ function isHostileAI(state, ai) {
   if (ai.type === 'warship' && isRivalNation(state?.nationId, ai.ownerId)) return true;
   return false;
 }
+
 function findEngageableShip(seaScene, state, range = ENGAGE_RANGE_PX, remotePlayers = seaScene.remotePlayers || []) {
   let best = null;
   let bestDist = Infinity;
@@ -7843,6 +8101,7 @@ function findEngageableShip(seaScene, state, range = ENGAGE_RANGE_PX, remotePlay
   }
   return best;
 }
+
 const CHART_REGIONS = {
   world:    { label: '🌍 Monde',         minLon: -180, maxLon: 180, minLat: -58, maxLat: 62 },
   europe:   { label: '⚓ Europe',         minLon: -20,  maxLon: 26,  minLat: 30,  maxLat: 59 },
@@ -7850,11 +8109,13 @@ const CHART_REGIONS = {
   asia:     { label: '🏮 Asie/Pacif.',   minLon: 68,   maxLon: 165, minLat: -25, maxLat: 46 },
   americas: { label: '🌎 Amériques',     minLon: -115, maxLon: -28, minLat: -56, maxLat: 54 },
 };
+
 const DEFAULT_SEA_ZOOM = 2.2;
 const MIN_SEA_ZOOM = 1.1;
 const MAX_SEA_ZOOM = 5.0;
 const CANNON_RANGE_PX = 48; // ~125 px à l'écran (zoom ×2.6) — courte portée réaliste près du navire !
 const BROADSIDE_HALF_ARC = 0.36; // ~21° de chaque côté (triangle tribord / bâbord)
+
 function createSeaScene(startPortId = 'la_rochelle') {
   const startPort = PORTS_BY_ID[startPortId] || PORTS_BY_ID.la_rochelle;
   const initWind = getPrevailingWind(startPort.launchLon, startPort.launchLat, 0, 3);
@@ -7971,6 +8232,7 @@ function createSeaScene(startPortId = 'la_rochelle') {
     ],
   };
 }
+
 function launchFromPort(seaScene, portId) {
   const port = PORTS_BY_ID[portId] || PORTS_BY_ID.la_rochelle;
   seaScene.shipX = port.launchX;
@@ -7994,6 +8256,7 @@ function launchFromPort(seaScene, portId) {
   seaScene.windSpeed = w.knots;
   seaScene.windZone = w.zone;
 }
+
 function setSailState(seaScene, nextState, audio) {
   const clamped = Math.max(0, Math.min(2, nextState));
   if (clamped !== seaScene.sailState) {
@@ -8001,14 +8264,17 @@ function setSailState(seaScene, nextState, audio) {
     if (audio) audio.playSailSnap();
   }
 }
+
 function setTimeScale(seaScene, _index) {
   seaScene.timeScaleIndex = 0;
 }
+
 function adjustSeaZoom(seaScene, delta) {
   const cur = seaScene.cameraZoom || DEFAULT_SEA_ZOOM;
   seaScene.cameraZoom = Math.max(MIN_SEA_ZOOM, Math.min(MAX_SEA_ZOOM, Math.round((cur + delta) * 10) / 10));
   return seaScene.cameraZoom;
 }
+
 function updateSeaMousePos(seaScene, canvas, clientX, clientY) {
   const rect = canvas.getBoundingClientRect();
   const cx = (clientX - rect.left) * (canvas.width / rect.width);
@@ -8025,6 +8291,7 @@ function updateSeaMousePos(seaScene, canvas, clientX, clientY) {
 // ============================================================================
 // ARTILLERIE CLIC DROIT — BORDÉES EN TRIANGLE À DROITE (TRIBORD) & GAUCHE (BÂBORD)
 // ============================================================================
+
 function getBroadsideSide(seaScene, targetWorldX, targetWorldY) {
   const dx = shortestDeltaX(seaScene.shipX, targetWorldX);
   const dy = targetWorldY - seaScene.shipY;
@@ -8032,6 +8299,7 @@ function getBroadsideSide(seaScene, targetWorldX, targetWorldY) {
   const cross = Math.cos(seaScene.angle) * dy - Math.sin(seaScene.angle) * dx;
   return cross >= 0 ? 'right' : 'left';
 }
+
 function firePlayerCannons(seaScene, state, targetWorldX, targetWorldY, audio) {
   seaScene.aimTimer = 6.5;
   if (state.ship.cannons <= 0) {
@@ -8101,6 +8369,7 @@ function computeWindEfficiency(shipAngle, windAngle, closeHauledBonus = 0.80) {
   if (diff <= Math.PI * 0.85) return Math.max(0.84, closeHauledBonus); // Près fluide
   return 0.64; // Face au vent reste tout à fait navigable (au lieu de 0.16 !)
 }
+
 function updateSeaScene(seaScene, state, keys, dt, callbacks, audio = null) {
   seaScene.time += dt;
   const shipClass = SHIP_CLASSES[state.shipClassIndex] || SHIP_CLASSES[0];
@@ -8544,6 +8813,7 @@ function spawnImpactParticles(seaScene, x, y, type) {
     });
   }
 }
+
 function isPointOnLand(x, y) {
   const wx = wrapWorldX(x);
   for (let i = 0; i < LANDMASSES.length; i++) {
@@ -8950,6 +9220,7 @@ function drawAntiqueCompassRose(ctx, rx, ry, invZ) {
 // ============================================================================
 // RENDU MER — TERRA INCOGNITA, RELIEF, BATHYMÉTRIE, NUAGES & PHARES
 // ============================================================================
+
 function renderSeaScene(ctx, canvas, seaScene, state) {
   const t = seaScene.time;
   const z = seaScene.cameraZoom || DEFAULT_SEA_ZOOM;
@@ -9793,6 +10064,7 @@ function traceBlueprintHull(ctx, L, W, bp) {
   }
   ctx.closePath();
 }
+
 function drawDetailedSailingShip(ctx, opts) {
   const {
     hullLen = 28,
@@ -10683,6 +10955,7 @@ function drawDetailedSailingShip(ctx, opts) {
     ctx.stroke();
   }
 }
+
 function drawCaravelSprite(ctx, x, y, angle, sailState, shipClassIndex = 0, scale = 1.0, nationId = 'france', t = 0, cannons = null) {
   const sc = SHIP_CLASSES[shipClassIndex] || SHIP_CLASSES[0];
   const isWarship = sc.role === 'warship';
@@ -10839,6 +11112,7 @@ function drawAIShip(ctx, ai, t, invZ = 1, _state = null) {
 // ============================================================================
 // BOUSSOLE, MINIMAP & PLANISPHÈRE INTERACTIF (TERRA INCOGNITA, TEMPÊTES, CONVOIS)
 // ============================================================================
+
 function renderCompass(canvas, seaScene) {
   const ctx = canvas.getContext('2d');
   const w = canvas.width, h = canvas.height, cx = w / 2, cy = h / 2, r = Math.min(w, h) / 2 - 4;
@@ -10901,6 +11175,7 @@ function drawFogOfWarOverlay(ctx, state, toCx, toCy, w, h, showText = false) {
   }
   ctx.restore();
 }
+
 function renderMinimap(canvas, seaScene, state) {
   const ctx = canvas.getContext('2d');
   const w = canvas.width, h = canvas.height;
@@ -11020,12 +11295,14 @@ function renderMinimap(canvas, seaScene, state) {
   ctx.lineWidth = 1.3;
   ctx.beginPath(); ctx.arc(px * sx, py * sy, 3.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 }
+
 function getChartViewport(regionKey = 'world') {
   const reg = CHART_REGIONS[regionKey] || CHART_REGIONS.world;
   const [x0, y0] = geoToWorld(reg.minLon, reg.maxLat);
   const [x1, y1] = geoToWorld(reg.maxLon, reg.minLat);
   return { x0, y0, vw: Math.max(100, x1 - x0), vh: Math.max(100, y1 - y0), reg };
 }
+
 function renderInteractiveChart(canvas, seaScene, state, regionKey = 'world') {
   const ctx = canvas.getContext('2d');
   const w = canvas.width, h = canvas.height;
@@ -11271,10 +11548,14 @@ function renderInteractiveChart(canvas, seaScene, state, regionKey = 'world') {
 }
 
 
-// === battle.js ===
+
+// --- src/battle.js ---
 // ============================================================================
 // ARÈNE DE COMBAT NAVAL 2D — HAUTE MER / CÔTES, MANŒUVRES & BALISTIQUE RÉALISTES
 // ============================================================================
+
+
+
 const BATTLE_ARENA = { w: 5600, h: 3800 };
 const BATTLE_SHIP_SCALE = 2.35;
 const BATTLE_BOARDING_RANGE = 135;
@@ -11288,6 +11569,7 @@ const BATTLE_MAX_DEBRIS = 48;
 const BATTLE_MAX_WAKES = 120;
 const BATTLE_FLEE_DIST = 2200;
 const BATTLE_SAFE_CENTER_RADIUS = 1150;
+
 const BATTLE_AMMO = {
   boulet: {
     id: 'boulet',
@@ -11693,6 +11975,7 @@ function battleHeelRangeModifier(ship, side) {
   const sideSign = side === 'right' ? 1 : -1;
   return battleClamp(1 + sideSign * heel * 0.45 / 0.16 * 0.16, 0.85, 1.15);
 }
+
 function createBattle(state, ai, opts = {}) {
   const cx = BATTLE_ARENA.w / 2;
   const cy = BATTLE_ARENA.h / 2;
@@ -12038,6 +12321,7 @@ function createBattle(state, ai, opts = {}) {
   }
   return b;
 }
+
 function addBattleParticipant(b, snap) {
   if (!b || !snap || !snap.id) return null;
   if (b.enemy?.isRemotePlayer && b.enemy.id === snap.id) return b.enemy;
@@ -12093,6 +12377,7 @@ function addBattleParticipant(b, snap) {
   battlePushMsg(b, `⚓ ${shipObj.name} rejoint la bataille (${shipObj.side === 'defender' ? 'Défenseur' : 'Attaquant'}) !`, '#7dd3fc');
   return shipObj;
 }
+
 function removeBattleParticipant(b, playerId) {
   if (!b || !playerId) return;
   const ex = b.extraShips.get(playerId);
@@ -12101,6 +12386,7 @@ function removeBattleParticipant(b, playerId) {
     battlePushMsg(b, `⛵ ${ex.name} a quitté la bataille.`, '#fde68a');
   }
 }
+
 function setBattleSail(b, delta, audio = null) {
   if (!b || b.finished || b.paused) return;
   const next = battleClamp(b.player.sailState + delta, 0, BATTLE_SAIL_LABELS.length - 1);
@@ -12110,6 +12396,7 @@ function setBattleSail(b, delta, audio = null) {
     battlePushMsg(b, `Voiles : ${BATTLE_SAIL_LABELS[next]}`, '#e2e8f0');
   }
 }
+
 function setBattleAmmo(b, ammoId) {
   if (!b || b.finished || b.paused) return;
   const ammo = BATTLE_AMMO[ammoId];
@@ -12121,11 +12408,13 @@ function setBattleAmmo(b, ammoId) {
   b.aimRange = battleClamp(b.aimRange, 120, ammo.range);
   battlePushMsg(b, `Munitions : ${ammo.name} (portée ${ammo.range} m)`, ammo.glow);
 }
+
 function adjustBattleZoom(b, delta) {
   if (!b) return 0.85;
   b.zoom = battleClamp(Math.round((b.zoom + delta) * 100) / 100, 0.38, 1.45);
   return b.zoom;
 }
+
 function setBattleMouse(b, canvas, clientX, clientY) {
   if (!b || !canvas) return;
   const rect = canvas.getBoundingClientRect();
@@ -12168,6 +12457,7 @@ function battleQueueBroadside(ship, side, targetRange, single = false) {
     else ship.reloadRight = ship.reloadTime;
   }
 }
+
 function playerFire(b, audio = null, opts = {}) {
   if (!b || b.finished || b.paused) return { ok: false, reason: 'Combat en pause ou terminé.' };
   const p = b.player;
@@ -12278,6 +12568,7 @@ function battleResolveBoarding(b, initiator, audio) {
     }
   }
 }
+
 function requestBoarding(b, audio = null) {
   if (!b || b.finished || b.paused) return false;
   if (b.isSiege || !b.hasEnemyShip) {
@@ -12302,6 +12593,7 @@ function requestBoarding(b, audio = null) {
   battleResolveBoarding(b, 'player', audio);
   return true;
 }
+
 function toggleFightFire(b) {
   if (!b || b.finished || b.paused) return;
   if (b.player.onFire <= 0) {
@@ -12317,6 +12609,7 @@ function toggleFightFire(b) {
     '#fde68a'
   );
 }
+
 function togglePump(b, audio = null) {
   if (!b || b.finished || b.paused) return;
   if (b.player.leaking <= 0) {
@@ -12664,6 +12957,7 @@ function battleSteerEnemyAI(b, dt, audio) {
   const diff = battleNormAngle(desiredAngle - e.angle);
   return battleClamp(diff * 2.1, -1, 1);
 }
+
 function updateBattle(b, keys, dt, audio = null) {
   if (!b || b.paused) return;
   b.time += dt;
@@ -13264,6 +13558,7 @@ function battleStepPendingVolley(b, ship, dt, audio) {
     }
   }
 }
+
 function applyRemoteBattleState(b, data) {
   if (!b || !data) return;
   const fromId = data.fromId || null;
@@ -13290,6 +13585,7 @@ function applyRemoteBattleState(b, data) {
     crew: data.crew != null ? Number(data.crew) : undefined,
   };
 }
+
 function applyRemoteBattleFire(b, data, audio = null) {
   if (!b || !data) return;
   const fromId = data.fromId || null;
@@ -13299,6 +13595,7 @@ function applyRemoteBattleFire(b, data, audio = null) {
   battleQueueBroadside(shooter, data.side === 'left' ? 'left' : 'right', Number(data.targetRange || 420), Boolean(data.single));
   audio?.playCannon?.();
 }
+
 function applyRemoteFortHit(b, data, audio = null) {
   if (!b || !b.isSiege || !data) return;
   const fort = b.forts.find((f) => f.id === data.fortId);
@@ -13308,6 +13605,7 @@ function applyRemoteFortHit(b, data, audio = null) {
   if (fort.hp <= 0) battlePushMsg(b, `💥 ${fort.name} détruite par un allié !`, '#86efac');
   audio?.playExplosion?.();
 }
+
 function applyRemoteBattleHit(b, data, audio = null) {
   if (!b || !data || b.finished) return;
   const p = b.player;
@@ -13343,6 +13641,7 @@ function applyRemoteBattleHit(b, data, audio = null) {
     b.pvpCallbacks?.onEnd?.('defeat');
   }
 }
+
 function handleRemoteBattleEnd(b, result, reason = '') {
   if (!b || (!b.isPvP && !b.battleId) || b.finished) return;
   b.finished = true;
@@ -13835,6 +14134,7 @@ function battleDrawCoastlines(ctx, b, t) {
     }
   }
 }
+
 function renderBattle(ctx, canvas, b) {
   const W = canvas.width;
   const H = canvas.height;
@@ -14548,10 +14848,15 @@ function renderBattle(ctx, canvas, b) {
 }
 
 
-// === ui.js ===
+
+// --- src/ui.js ---
 // ============================================================================
 // INTERFACE PARCHEMIN — CHANTIER (MARCHAND/GUERRE), LIGNES, COLONIES & CARTE
 // ============================================================================
+
+
+
+
 class UIManager {
   constructor(callbacks) {
     this.cb = callbacks;
@@ -14660,59 +14965,56 @@ class UIManager {
 
     const locEl = document.getElementById('hud-location');
     if (isSea) {
-      const seaFlag = getNationFlagSvg(state.nationId, 20);
+      const seaFlag = getNationFlagSvg(state.nationId, 18);
       locEl.innerHTML = seaScene.nearbyPort
-        ? `${seaFlag} Rade de ${seaScene.nearbyPort.name}`
-        : `${seaFlag} ${seaScene.windZone}${seaScene.currentName ? ` • ${seaScene.currentName}` : ''}`;
+        ? `${seaFlag} ${seaScene.nearbyPort.name}`
+        : `${seaFlag} ${seaScene.windZone}`;
     } else {
-      const portFlag = getNationFlagSvg(portOwner, 20);
-      locEl.innerHTML = `${portFlag} ${port.name} (${portOwner === 'unclaimed' ? 'Libre — À revendiquer' : portOwnerMeta.name})`;
+      const portFlag = getNationFlagSvg(portOwner, 18);
+      locEl.innerHTML = `${portFlag} ${port.name}`;
     }
 
-    document.getElementById('hud-date').textContent = `${formatDate(state)}  •  ${formatGeoPosition(curLon, curLat)}`;
-    document.getElementById('hud-gold').textContent = `${Math.floor(state.gold)} Écus`;
-    document.getElementById('hud-rep').textContent = `${state.reputation} (${getCompanyRank(state.reputation)})`;
-    document.getElementById('hud-scene-badge').textContent = `${isSea ? 'En Mer' : 'Au Port'} • Capt. ${state.captainName || 'Navigateur'}`;
+    const dateEl = document.getElementById('hud-date');
+    if (dateEl) dateEl.textContent = formatDate(state);
+    document.getElementById('hud-gold').textContent = `${Math.floor(state.gold).toLocaleString('fr-FR')}`;
+    document.getElementById('hud-rep').textContent = `${state.reputation}`;
+    document.getElementById('hud-scene-badge').textContent = isSea ? 'Mer' : 'Port';
 
     const unlockedCount = Object.keys(state.unlockedRegions || { europe: true }).length;
     const regEl = document.getElementById('hud-regions');
     if (regEl) regEl.textContent = `${unlockedCount}/7`;
-    const colEl = document.getElementById('hud-colonies');
-    if (colEl) colEl.textContent = `${countOwnedColonies(state)}`;
 
     const navLine = document.getElementById('hud-nav-target');
     if (navLine) {
       if (isSea && seaScene.inStorm) {
-        navLine.textContent = `⛈️ TEMPÊTE (${seaScene.inStorm.name}) — ${seaScene.sailState === 2 ? 'DANGER COQUE & MARINS ! Mettez à l’Ancre !' : 'À la cape (dégâts réduits)'}`;
+        navLine.textContent = `⛈️ ${seaScene.inStorm.name} — ${seaScene.sailState === 2 ? 'Mettez à l’Ancre !' : 'À la cape'}`;
         navLine.style.color = '#93c5fd';
+        navLine.classList.remove('hidden');
       } else if (isSea && seaScene.chasedByPirate) {
-        navLine.textContent = `☠️ ALERTE PIRATE : ${seaScene.chasedByPirate.name} ! (Clic gauche / [Espace] : Combattre)`;
+        navLine.textContent = `☠️ ${seaScene.chasedByPirate.name} !`;
         navLine.style.color = '#fca5a5';
+        navLine.classList.remove('hidden');
       } else if (state.activeBeacon) {
         const distNM = Math.round(haversineNM(curLon, curLat, state.activeBeacon.lon, state.activeBeacon.lat));
-        const speedRef = isSea && seaScene.speedKnots > 0.8 ? seaScene.speedKnots : 6.2;
-        const etaDays = Math.max(1, Math.round(distNM / (speedRef * 24)));
-        navLine.textContent = `🧭 Expédition : ${state.activeBeacon.label} — ${distNM} NM (~${etaDays} j)`;
+        navLine.textContent = `🧭 ${state.activeBeacon.label} (${distNM} NM)`;
         navLine.style.color = '#fde68a';
+        navLine.classList.remove('hidden');
       } else if (state.targetPortId && PORTS_BY_ID[state.targetPortId]) {
         const targetPort = PORTS_BY_ID[state.targetPortId];
         const distNM = Math.round(haversineNM(curLon, curLat, targetPort.lon, targetPort.lat));
-        const lieues = Math.round(distNM / 3);
-        const speedRef = isSea && seaScene.speedKnots > 0.8 ? seaScene.speedKnots : 6.2;
-        const etaDays = Math.max(1, Math.round(distNM / (speedRef * 24)));
-        navLine.textContent = `Cap : ${targetPort.name} — ${distNM} NM (${lieues} lieues, ~${etaDays} j)`;
+        navLine.textContent = `Cap : ${targetPort.name} (${distNM} NM)`;
         navLine.style.color = '#f0d797';
+        navLine.classList.remove('hidden');
       } else {
-        navLine.textContent = isSea ? 'Approchez un ennemi + Clic gauche / [Espace] : Combat naval • Molette : Zoom' : 'Lancez une Expédition (🎯) ou acceptez un Contrat (⚖️)';
-        navLine.style.color = '#f0d797';
+        navLine.textContent = '';
+        navLine.classList.add('hidden');
       }
     }
 
-    // Objectif de progression vers le prochain navire & prochaine mission
+    // Objectif de progression compact vers le prochain navire
     const goalLabelEl = document.getElementById('hud-goal-label');
     const goalPctEl = document.getElementById('hud-goal-pct');
     const goalFillEl = document.getElementById('hud-goal-fill');
-    const missionLineEl = document.getElementById('hud-mission-line');
     if (goalLabelEl && goalFillEl) {
       const curClass = getShipClass(state);
       const curCost = curClass?.cost || 0;
@@ -14726,21 +15028,14 @@ class UIManager {
         const reqRep = nextShip.reqRep || 0;
         const repRatio = reqRep > 0 ? Math.min(1, Math.max(0, (state.reputation || 0) / reqRep)) : 1;
         const pct = Math.round(((goldRatio * 0.65) + (repRatio * 0.35)) * 100);
-        const shortName = nextShip.name.split('—')[0].trim();
-        goalLabelEl.textContent = `🎯 Prochain : ${shortName}`;
+        const shortName = nextShip.name.split('(')[0].split('—')[0].trim();
+        goalLabelEl.textContent = `🎯 ${shortName}`;
         if (goalPctEl) goalPctEl.textContent = `${pct}%`;
         goalFillEl.style.width = `${pct}%`;
       } else {
-        goalLabelEl.textContent = '👑 Flotte ultime : HMS Victory !';
+        goalLabelEl.textContent = '👑 HMS Victory';
         if (goalPctEl) goalPctEl.textContent = '100%';
         goalFillEl.style.width = '100%';
-      }
-      if (missionLineEl) {
-        const doneMap = state.completedMissions || {};
-        const nextMission = MISSIONS_CATALOG.find((m) => !doneMap[m.id]);
-        missionLineEl.textContent = nextMission
-          ? `⭐ ${nextMission.title} (+${nextMission.rewardGold} Éc., +${nextMission.rewardRep} rép.)`
-          : '🏆 Toutes les missions accomplies !';
       }
     }
 
@@ -14807,14 +15102,15 @@ class UIManager {
 
     // Bouton Lignes Commerciales
     const routesBtn = document.getElementById('btn-routes');
-    if (routesBtn) routesBtn.textContent = `🚢 Lignes (${(state.tradeRoutes || []).length})`;
+    const routeCount = (state.tradeRoutes || []).length;
+    if (routesBtn) routesBtn.textContent = routeCount > 0 ? `🚢 Lignes (${routeCount})` : '🚢 Lignes';
 
     // Compteur Expéditions + Missions
     const expDone = Math.max(0, unlockedCount - 1);
     const missDone = Object.keys(state.completedMissions || {}).length;
     const totalMissions = EXPLORATION_EXPEDITIONS.length + MISSIONS_CATALOG.length;
     const mBtn = document.getElementById('btn-missions');
-    if (mBtn) mBtn.textContent = `🎯 Missions (${expDone + missDone}/${totalMissions})`;
+    if (mBtn) mBtn.textContent = missDone + expDone > 0 ? `🎯 Missions (${expDone + missDone}/${totalMissions})` : '🎯 Missions';
 
     const hullPct = Math.round((state.ship.hull / state.ship.maxHull) * 100);
     const foodPct = Math.round((state.ship.provisions / state.ship.maxProvisions) * 100);
@@ -14824,31 +15120,33 @@ class UIManager {
 
     this._setBar('hull', hullPct, `${Math.round(state.ship.hull)} / ${state.ship.maxHull}`, hullPct < 30);
     this._setBar('food', foodPct, `${Math.ceil(state.ship.provisions)} j`, state.ship.provisions <= 8);
-    this._setBar('morale', moralePct, `${moralePct}% (${state.ship.crew})`, moralePct < 35);
+    this._setBar('morale', moralePct, `${moralePct}%`, moralePct < 35);
     this._setBar('cargo', cargoPct, `${cargoUsed}/${state.ship.cargoCapacity} t`, cargoPct >= 95);
 
+    // Ligne santé/alertes affichée UNIQUEMENT en cas de besoin (eau basse, scorbut, fièvre ou prime)
     const healthEl = document.getElementById('hud-health-line');
     if (healthEl) {
       const h = state.health || { scurvy: 0, fever: 0, freshWater: 100 };
-      const draftPct = Math.round(getCargoDraftRatio(state) * 100);
-      const astro = isSea ? getEstimatedGeo(seaScene, state) : null;
-      const parts = [
-        `💧 ${Math.round(h.freshWater)}%`,
-        `🍋 Scorbut ${Math.round(h.scurvy)}%`,
-      ];
-      if (h.fever > 5) parts.push(`🤒 Fièvre ${Math.round(h.fever)}%`);
-      parts.push(`⚓ Tirant ${draftPct}%`);
-      if (isPlayerWarship(state)) parts.push('⚔️ Guerre');
-      if (astro) {
-        parts.push(`🧭 Est. ${Math.abs(astro.estLat).toFixed(1)}°${astro.estLat >= 0 ? 'N' : 'S'} (${astro.latMargin})`);
+      const alerts = [];
+      if (h.freshWater < 30) alerts.push(`💧 Eau ${Math.round(h.freshWater)}%`);
+      if (h.scurvy >= 25) alerts.push(`🍋 Scorbut ${Math.round(h.scurvy)}%`);
+      if (h.fever >= 15) alerts.push(`🤒 Fièvre ${Math.round(h.fever)}%`);
+      if (state.bounty > 0) alerts.push(`🎯 Prime ${state.bounty}`);
+      if (alerts.length > 0) {
+        healthEl.textContent = alerts.join(' • ');
+        healthEl.classList.remove('hidden');
+      } else {
+        healthEl.textContent = '';
+        healthEl.classList.add('hidden');
       }
-      if (state.bounty > 0) parts.push(`🎯 Prime ${state.bounty} Éc.`);
-      healthEl.textContent = parts.join(' • ');
     }
 
-    document.getElementById('wind-readout').innerHTML = isSea
-      ? `V${Math.round(seaScene.windSpeed)} / A${Math.round(seaScene.apparentWindSpeed ?? seaScene.windSpeed)} nds<br>${seaScene.speedKnots.toFixed(1)} nds • ${formatBearing(seaScene.angle).split(' ')[1] || formatBearing(seaScene.angle)}${seaScene.luffing ? ' !' : ''}`
-      : `Vent ${Math.round(seaScene.windSpeed)} nds<br>À quai`;
+    const windEl = document.getElementById('wind-readout');
+    if (windEl) {
+      windEl.textContent = isSea
+        ? `${Math.round(seaScene.windSpeed)} nds • ${seaScene.speedKnots.toFixed(1)} nds`
+        : `Vent ${Math.round(seaScene.windSpeed)} nds`;
+    }
 
     document.getElementById('sail-controls').style.display = isSea ? 'flex' : 'none';
     [0, 1, 2].forEach((lvl) => {
@@ -14861,22 +15159,23 @@ class UIManager {
       if (seaScene.nearbyPort) {
         const dockCheck = canShipDockAtPort(state, seaScene.nearbyPort.id);
         if (!dockCheck.allowed) {
-          switchBtn.textContent = `⚔️ Assiéger ${seaScene.nearbyPort.name}`;
+          switchBtn.textContent = '⚔️ Assiéger';
           switchBtn.className = 'btn btn-primary';
           if (navLine) {
             navLine.textContent = `🚫 ${dockCheck.reason}`;
             navLine.style.color = '#fca5a5';
+            navLine.classList.remove('hidden');
           }
         } else {
-          switchBtn.textContent = `⚓ Accoster à ${seaScene.nearbyPort.name}`;
+          switchBtn.textContent = `⚓ Accoster`;
           switchBtn.className = 'btn btn-gold';
         }
       } else {
-        switchBtn.textContent = `⚓ Retour à ${port.name}`;
+        switchBtn.textContent = `⚓ ${port.name}`;
         switchBtn.className = 'btn btn-sea';
       }
     } else {
-      switchBtn.textContent = '⛵ Prendre la Mer';
+      switchBtn.textContent = '⛵ Mer';
       switchBtn.className = 'btn btn-primary';
     }
   }
@@ -16782,10 +17081,12 @@ class UIManager {
 }
 
 
-// === mobile.js ===
+
+// --- src/mobile.js ---
 // ============================================================================
 // CONTRÔLES TACTILES MOBILES — PORT (JOYSTICK), MER, ARÈNE 2D & TIROIR ☰
 // ============================================================================
+
 function isMobileMode() {
   if (typeof window === 'undefined') return false;
   try {
@@ -16794,9 +17095,10 @@ function isMobileMode() {
     if (qp.get('mobile') === '0') return false;
   } catch {}
   const coarse = Boolean(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
-  const narrow = window.innerWidth <= 900;
+  const narrow = window.innerWidth <= 960 || window.innerHeight <= 520;
   return coarse || narrow || 'ontouchstart' in window;
 }
+
 function initMobileControls({ canvas, keys, callbacks }) {
   const mobile = isMobileMode();
   document.body.classList.toggle('is-mobile', mobile);
@@ -17073,10 +17375,12 @@ function initMobileControls({ canvas, keys, callbacks }) {
 }
 
 
-// === pwa.js ===
+
+// --- src/pwa.js ---
 // ============================================================================
 // INSTALLATION PWA EN 1 CLIC (ANDROID / CHROME / EDGE) + GUIDE iOS SAFARI
 // ============================================================================
+
 function initPwaInstall() {
   if (typeof window === 'undefined') return { promptInstall: () => {} };
 
@@ -17185,10 +17489,12 @@ function initPwaInstall() {
 }
 
 
-// === main.js ===
+
+// --- src/main.js ---
 // ============================================================================
 // BOUCLE PRINCIPALE — CANONS CLIC DROIT, TEMPÊTES, LIGNES, COLONIES & 3 NATIONS
 // ============================================================================
+
 
 
 
@@ -17831,7 +18137,7 @@ mp = new MultiplayerClient({
       hudMpStatus.classList.toggle('online', Boolean(connected));
       hudMpStatus.classList.toggle('offline', !connected);
     }
-    if (mpBtnLabel) mpBtnLabel.textContent = `En ligne (${count || 1})`;
+    if (mpBtnLabel) mpBtnLabel.textContent = `${count || 1}`;
     if (ui.activeModal === 'multiplayer' && started) {
       ui.openModal('multiplayer', state, seaScene);
     }
@@ -18984,8 +19290,8 @@ function loop(now) {
 
 requestAnimationFrame(loop);
 
-})();
 
+})();
 </script>
 </body>
 </html>

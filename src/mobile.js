@@ -10,7 +10,7 @@ export function isMobileMode() {
     if (qp.get('mobile') === '0') return false;
   } catch {}
   const coarse = Boolean(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
-  const narrow = window.innerWidth <= 900;
+  const narrow = window.innerWidth <= 960 || window.innerHeight <= 520;
   return coarse || narrow || 'ontouchstart' in window;
 }
 

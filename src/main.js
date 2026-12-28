@@ -703,7 +703,7 @@ mp = new MultiplayerClient({
       hudMpStatus.classList.toggle('online', Boolean(connected));
       hudMpStatus.classList.toggle('offline', !connected);
     }
-    if (mpBtnLabel) mpBtnLabel.textContent = `En ligne (${count || 1})`;
+    if (mpBtnLabel) mpBtnLabel.textContent = `${count || 1}`;
     if (ui.activeModal === 'multiplayer' && started) {
       ui.openModal('multiplayer', state, seaScene);
     }

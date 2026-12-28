@@ -196,59 +196,56 @@ export class UIManager {
 
     const locEl = document.getElementById('hud-location');
     if (isSea) {
-      const seaFlag = getNationFlagSvg(state.nationId, 20);
+      const seaFlag = getNationFlagSvg(state.nationId, 18);
       locEl.innerHTML = seaScene.nearbyPort
-        ? `${seaFlag} Rade de ${seaScene.nearbyPort.name}`
-        : `${seaFlag} ${seaScene.windZone}${seaScene.currentName ? ` • ${seaScene.currentName}` : ''}`;
+        ? `${seaFlag} ${seaScene.nearbyPort.name}`
+        : `${seaFlag} ${seaScene.windZone}`;
     } else {
-      const portFlag = getNationFlagSvg(portOwner, 20);
-      locEl.innerHTML = `${portFlag} ${port.name} (${portOwner === 'unclaimed' ? 'Libre — À revendiquer' : portOwnerMeta.name})`;
+      const portFlag = getNationFlagSvg(portOwner, 18);
+      locEl.innerHTML = `${portFlag} ${port.name}`;
     }
 
-    document.getElementById('hud-date').textContent = `${formatDate(state)}  •  ${formatGeoPosition(curLon, curLat)}`;
-    document.getElementById('hud-gold').textContent = `${Math.floor(state.gold)} Écus`;
-    document.getElementById('hud-rep').textContent = `${state.reputation} (${getCompanyRank(state.reputation)})`;
-    document.getElementById('hud-scene-badge').textContent = `${isSea ? 'En Mer' : 'Au Port'} • Capt. ${state.captainName || 'Navigateur'}`;
+    const dateEl = document.getElementById('hud-date');
+    if (dateEl) dateEl.textContent = formatDate(state);
+    document.getElementById('hud-gold').textContent = `${Math.floor(state.gold).toLocaleString('fr-FR')}`;
+    document.getElementById('hud-rep').textContent = `${state.reputation}`;
+    document.getElementById('hud-scene-badge').textContent = isSea ? 'Mer' : 'Port';
 
     const unlockedCount = Object.keys(state.unlockedRegions || { europe: true }).length;
     const regEl = document.getElementById('hud-regions');
     if (regEl) regEl.textContent = `${unlockedCount}/7`;
-    const colEl = document.getElementById('hud-colonies');
-    if (colEl) colEl.textContent = `${countOwnedColonies(state)}`;
 
     const navLine = document.getElementById('hud-nav-target');
     if (navLine) {
       if (isSea && seaScene.inStorm) {
-        navLine.textContent = `⛈️ TEMPÊTE (${seaScene.inStorm.name}) — ${seaScene.sailState === 2 ? 'DANGER COQUE & MARINS ! Mettez à l’Ancre !' : 'À la cape (dégâts réduits)'}`;
+        navLine.textContent = `⛈️ ${seaScene.inStorm.name} — ${seaScene.sailState === 2 ? 'Mettez à l’Ancre !' : 'À la cape'}`;
         navLine.style.color = '#93c5fd';
+        navLine.classList.remove('hidden');
       } else if (isSea && seaScene.chasedByPirate) {
-        navLine.textContent = `☠️ ALERTE PIRATE : ${seaScene.chasedByPirate.name} ! (Clic gauche / [Espace] : Combattre)`;
+        navLine.textContent = `☠️ ${seaScene.chasedByPirate.name} !`;
         navLine.style.color = '#fca5a5';
+        navLine.classList.remove('hidden');
       } else if (state.activeBeacon) {
         const distNM = Math.round(haversineNM(curLon, curLat, state.activeBeacon.lon, state.activeBeacon.lat));
-        const speedRef = isSea && seaScene.speedKnots > 0.8 ? seaScene.speedKnots : 6.2;
-        const etaDays = Math.max(1, Math.round(distNM / (speedRef * 24)));
-        navLine.textContent = `🧭 Expédition : ${state.activeBeacon.label} — ${distNM} NM (~${etaDays} j)`;
+        navLine.textContent = `🧭 ${state.activeBeacon.label} (${distNM} NM)`;
         navLine.style.color = '#fde68a';
+        navLine.classList.remove('hidden');
       } else if (state.targetPortId && PORTS_BY_ID[state.targetPortId]) {
         const targetPort = PORTS_BY_ID[state.targetPortId];
         const distNM = Math.round(haversineNM(curLon, curLat, targetPort.lon, targetPort.lat));
-        const lieues = Math.round(distNM / 3);
-        const speedRef = isSea && seaScene.speedKnots > 0.8 ? seaScene.speedKnots : 6.2;
-        const etaDays = Math.max(1, Math.round(distNM / (speedRef * 24)));
-        navLine.textContent = `Cap : ${targetPort.name} — ${distNM} NM (${lieues} lieues, ~${etaDays} j)`;
+        navLine.textContent = `Cap : ${targetPort.name} (${distNM} NM)`;
         navLine.style.color = '#f0d797';
+        navLine.classList.remove('hidden');
       } else {
-        navLine.textContent = isSea ? 'Approchez un ennemi + Clic gauche / [Espace] : Combat naval • Molette : Zoom' : 'Lancez une Expédition (🎯) ou acceptez un Contrat (⚖️)';
-        navLine.style.color = '#f0d797';
+        navLine.textContent = '';
+        navLine.classList.add('hidden');
       }
     }
 
-    // Objectif de progression vers le prochain navire & prochaine mission
+    // Objectif de progression compact vers le prochain navire
     const goalLabelEl = document.getElementById('hud-goal-label');
     const goalPctEl = document.getElementById('hud-goal-pct');
     const goalFillEl = document.getElementById('hud-goal-fill');
-    const missionLineEl = document.getElementById('hud-mission-line');
     if (goalLabelEl && goalFillEl) {
       const curClass = getShipClass(state);
       const curCost = curClass?.cost || 0;
@@ -262,21 +259,14 @@ export class UIManager {
         const reqRep = nextShip.reqRep || 0;
         const repRatio = reqRep > 0 ? Math.min(1, Math.max(0, (state.reputation || 0) / reqRep)) : 1;
         const pct = Math.round(((goldRatio * 0.65) + (repRatio * 0.35)) * 100);
-        const shortName = nextShip.name.split('—')[0].trim();
-        goalLabelEl.textContent = `🎯 Prochain : ${shortName}`;
+        const shortName = nextShip.name.split('(')[0].split('—')[0].trim();
+        goalLabelEl.textContent = `🎯 ${shortName}`;
         if (goalPctEl) goalPctEl.textContent = `${pct}%`;
         goalFillEl.style.width = `${pct}%`;
       } else {
-        goalLabelEl.textContent = '👑 Flotte ultime : HMS Victory !';
+        goalLabelEl.textContent = '👑 HMS Victory';
         if (goalPctEl) goalPctEl.textContent = '100%';
         goalFillEl.style.width = '100%';
-      }
-      if (missionLineEl) {
-        const doneMap = state.completedMissions || {};
-        const nextMission = MISSIONS_CATALOG.find((m) => !doneMap[m.id]);
-        missionLineEl.textContent = nextMission
-          ? `⭐ ${nextMission.title} (+${nextMission.rewardGold} Éc., +${nextMission.rewardRep} rép.)`
-          : '🏆 Toutes les missions accomplies !';
       }
     }
 
@@ -343,14 +333,15 @@ export class UIManager {
 
     // Bouton Lignes Commerciales
     const routesBtn = document.getElementById('btn-routes');
-    if (routesBtn) routesBtn.textContent = `🚢 Lignes (${(state.tradeRoutes || []).length})`;
+    const routeCount = (state.tradeRoutes || []).length;
+    if (routesBtn) routesBtn.textContent = routeCount > 0 ? `🚢 Lignes (${routeCount})` : '🚢 Lignes';
 
     // Compteur Expéditions + Missions
     const expDone = Math.max(0, unlockedCount - 1);
     const missDone = Object.keys(state.completedMissions || {}).length;
     const totalMissions = EXPLORATION_EXPEDITIONS.length + MISSIONS_CATALOG.length;
     const mBtn = document.getElementById('btn-missions');
-    if (mBtn) mBtn.textContent = `🎯 Missions (${expDone + missDone}/${totalMissions})`;
+    if (mBtn) mBtn.textContent = missDone + expDone > 0 ? `🎯 Missions (${expDone + missDone}/${totalMissions})` : '🎯 Missions';
 
     const hullPct = Math.round((state.ship.hull / state.ship.maxHull) * 100);
     const foodPct = Math.round((state.ship.provisions / state.ship.maxProvisions) * 100);
@@ -360,31 +351,33 @@ export class UIManager {
 
     this._setBar('hull', hullPct, `${Math.round(state.ship.hull)} / ${state.ship.maxHull}`, hullPct < 30);
     this._setBar('food', foodPct, `${Math.ceil(state.ship.provisions)} j`, state.ship.provisions <= 8);
-    this._setBar('morale', moralePct, `${moralePct}% (${state.ship.crew})`, moralePct < 35);
+    this._setBar('morale', moralePct, `${moralePct}%`, moralePct < 35);
     this._setBar('cargo', cargoPct, `${cargoUsed}/${state.ship.cargoCapacity} t`, cargoPct >= 95);
 
+    // Ligne santé/alertes affichée UNIQUEMENT en cas de besoin (eau basse, scorbut, fièvre ou prime)
     const healthEl = document.getElementById('hud-health-line');
     if (healthEl) {
       const h = state.health || { scurvy: 0, fever: 0, freshWater: 100 };
-      const draftPct = Math.round(getCargoDraftRatio(state) * 100);
-      const astro = isSea ? getEstimatedGeo(seaScene, state) : null;
-      const parts = [
-        `💧 ${Math.round(h.freshWater)}%`,
-        `🍋 Scorbut ${Math.round(h.scurvy)}%`,
-      ];
-      if (h.fever > 5) parts.push(`🤒 Fièvre ${Math.round(h.fever)}%`);
-      parts.push(`⚓ Tirant ${draftPct}%`);
-      if (isPlayerWarship(state)) parts.push('⚔️ Guerre');
-      if (astro) {
-        parts.push(`🧭 Est. ${Math.abs(astro.estLat).toFixed(1)}°${astro.estLat >= 0 ? 'N' : 'S'} (${astro.latMargin})`);
+      const alerts = [];
+      if (h.freshWater < 30) alerts.push(`💧 Eau ${Math.round(h.freshWater)}%`);
+      if (h.scurvy >= 25) alerts.push(`🍋 Scorbut ${Math.round(h.scurvy)}%`);
+      if (h.fever >= 15) alerts.push(`🤒 Fièvre ${Math.round(h.fever)}%`);
+      if (state.bounty > 0) alerts.push(`🎯 Prime ${state.bounty}`);
+      if (alerts.length > 0) {
+        healthEl.textContent = alerts.join(' • ');
+        healthEl.classList.remove('hidden');
+      } else {
+        healthEl.textContent = '';
+        healthEl.classList.add('hidden');
       }
-      if (state.bounty > 0) parts.push(`🎯 Prime ${state.bounty} Éc.`);
-      healthEl.textContent = parts.join(' • ');
     }
 
-    document.getElementById('wind-readout').innerHTML = isSea
-      ? `V${Math.round(seaScene.windSpeed)} / A${Math.round(seaScene.apparentWindSpeed ?? seaScene.windSpeed)} nds<br>${seaScene.speedKnots.toFixed(1)} nds • ${formatBearing(seaScene.angle).split(' ')[1] || formatBearing(seaScene.angle)}${seaScene.luffing ? ' !' : ''}`
-      : `Vent ${Math.round(seaScene.windSpeed)} nds<br>À quai`;
+    const windEl = document.getElementById('wind-readout');
+    if (windEl) {
+      windEl.textContent = isSea
+        ? `${Math.round(seaScene.windSpeed)} nds • ${seaScene.speedKnots.toFixed(1)} nds`
+        : `Vent ${Math.round(seaScene.windSpeed)} nds`;
+    }
 
     document.getElementById('sail-controls').style.display = isSea ? 'flex' : 'none';
     [0, 1, 2].forEach((lvl) => {
@@ -397,22 +390,23 @@ export class UIManager {
       if (seaScene.nearbyPort) {
         const dockCheck = canShipDockAtPort(state, seaScene.nearbyPort.id);
         if (!dockCheck.allowed) {
-          switchBtn.textContent = `⚔️ Assiéger ${seaScene.nearbyPort.name}`;
+          switchBtn.textContent = '⚔️ Assiéger';
           switchBtn.className = 'btn btn-primary';
           if (navLine) {
             navLine.textContent = `🚫 ${dockCheck.reason}`;
             navLine.style.color = '#fca5a5';
+            navLine.classList.remove('hidden');
           }
         } else {
-          switchBtn.textContent = `⚓ Accoster à ${seaScene.nearbyPort.name}`;
+          switchBtn.textContent = `⚓ Accoster`;
           switchBtn.className = 'btn btn-gold';
         }
       } else {
-        switchBtn.textContent = `⚓ Retour à ${port.name}`;
+        switchBtn.textContent = `⚓ ${port.name}`;
         switchBtn.className = 'btn btn-sea';
       }
     } else {
-      switchBtn.textContent = '⛵ Prendre la Mer';
+      switchBtn.textContent = '⛵ Mer';
       switchBtn.className = 'btn btn-primary';
     }
   }

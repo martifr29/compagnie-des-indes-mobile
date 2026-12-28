@@ -1,5 +1,5 @@
 // Service Worker — Compagnie des Indes (PWA installable, toujours à jour)
-const CACHE_NAME = 'compagnie-des-indes-v1';
+const CACHE_NAME = 'compagnie-des-indes-v2';
 const APP_SHELL = ['./', './index.html', './style.css', './manifest.json', './assets/icon-192.png', './assets/icon-512.png'];
 
 self.addEventListener('install', (event) => {
