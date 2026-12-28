@@ -12,6 +12,18 @@ export const ASSETS = {
 };
 
 export const CREATOR_EMAIL = ''; // Mets ton adresse Gmail ici pour pré-remplir le bouton « Envoyer un message » !
+export const PC_SERVER_URL = 'https://compagnie-des-indes.onrender.com';
+
+export function getSharedServerUrl() {
+  try {
+    if (typeof window !== 'undefined' && window.location) {
+      const qp = new URLSearchParams(window.location.search);
+      const override = (qp.get('server') || '').trim().replace(/\/+$/, '');
+      if (override) return override;
+    }
+  } catch {}
+  return PC_SERVER_URL;
+}
 
 export function loadAssets(onUpdate) {
   Object.keys(ASSETS).forEach((key) => {

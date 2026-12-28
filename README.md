@@ -20,6 +20,13 @@ npm start
 
 Ouvrez ensuite `http://localhost:8080` sur votre téléphone (ou sur PC avec `?mobile=1` pour tester l’interface tactile).
 
+## Connexion au serveur PC (Cross-Play)
+
+Par défaut, l’application mobile se connecte directement au **serveur unique PC** (`https://compagnie-des-indes.onrender.com`) :
+- **Mêmes comptes** : connecte-toi sur mobile avec ton identifiant PC pour retrouver ton navire, tes écus et ta réputation.
+- **Même monde en temps réel (`monde`)** : les joueurs mobile et PC se croisent en mer, commercent sur les mêmes cours et s’affrontent en PvP / sièges de ports.
+- **Override local** : ajoute `?server=http://IP_DE_TON_PC:8080` à l’URL pour tester contre un serveur local.
+
 ## Déployer sur Render
 
-Ce dépôt contient `render.yaml` : créez simplement un **Web Service** sur Render relié à `martifr29/compagnie-des-indes-mobile` (`buildCommand: npm install`, `startCommand: npm start`).
+Ce dépôt contient `render.yaml` : créez simplement un **Web Service** (ou **Static Site**) sur Render relié à `martifr29/compagnie-des-indes-mobile` (`buildCommand: npm install`, `startCommand: npm start`).

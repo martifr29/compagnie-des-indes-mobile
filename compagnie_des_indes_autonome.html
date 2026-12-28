@@ -2722,6 +2722,9 @@ body.is-mobile .controls-summary {
               <div id="auth-status" class="auth-status"></div>
               <button type="submit" id="btn-auth-submit" class="btn btn-primary btn-menu-lg">👑 Créer mon compte &amp; Continuer</button>
             </form>
+            <div style="font-size:11px;color:#cbd5e1;text-align:center;margin-top:6px;">
+              🌐 Même serveur &amp; mêmes comptes que le PC (<strong style="color:#fde68a;">compagnie-des-indes.onrender.com</strong>)
+            </div>
             <div class="auth-divider"><span>ou tester tout de suite</span></div>
             <button type="button" id="btn-guest-play" class="btn btn-gold btn-menu-lg btn-cta-glow">⚓ Jouer immédiatement (Mode invité)</button>
           </div>
@@ -3132,6 +3135,17 @@ const ASSETS = {
   carte_port_ocean:      { src: null, img: null, loaded: false },
 };
 const CREATOR_EMAIL = ''; // Mets ton adresse Gmail ici pour pré-remplir le bouton « Envoyer un message » !
+const PC_SERVER_URL = 'https://compagnie-des-indes.onrender.com';
+function getSharedServerUrl() {
+  try {
+    if (typeof window !== 'undefined' && window.location) {
+      const qp = new URLSearchParams(window.location.search);
+      const override = (qp.get('server') || '').trim().replace(/\/+$/, '');
+      if (override) return override;
+    }
+  } catch {}
+  return PC_SERVER_URL;
+}
 function loadAssets(onUpdate) {
   Object.keys(ASSETS).forEach((key) => {
     const entry = ASSETS[key];
@@ -17179,10 +17193,7 @@ function showMenuView(view) {
 }
 
 function getAuthHttpBase() {
-  if (typeof window !== 'undefined' && (window.location.protocol === 'http:' || window.location.protocol === 'https:')) {
-    return window.location.origin;
-  }
-  return '';
+  return getSharedServerUrl();
 }
 
 function setAuthMode(mode) {
@@ -17611,7 +17622,7 @@ function connectMultiplayerFromInputs() {
   prefs.mpServer = '';
   savePrefs();
   if (authToken && !authToken.startsWith('offline_') && !authToken.startsWith('guest_')) {
-    mp.connect({ serverUrl: '', room: 'monde', authToken, profile: buildMpProfile() });
+    mp.connect({ serverUrl: getSharedServerUrl(), authToken, profile: buildMpProfile() });
   }
 }
 

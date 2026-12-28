@@ -2,7 +2,7 @@
 // BOUCLE PRINCIPALE — CANONS CLIC DROIT, TEMPÊTES, LIGNES, COLONIES & 3 NATIONS
 // ============================================================================
 
-import { CREATOR_EMAIL, NATIONS_BY_ID, PORTS_BY_ID, geoToWorld, getPortOwner, loadAssets } from './config.js';
+import { CREATOR_EMAIL, NATIONS_BY_ID, PORTS_BY_ID, geoToWorld, getPortOwner, getSharedServerUrl, loadAssets } from './config.js';
 import {
   addLog,
   advanceDay,
@@ -262,10 +262,7 @@ function showMenuView(view) {
 }
 
 function getAuthHttpBase() {
-  if (typeof window !== 'undefined' && (window.location.protocol === 'http:' || window.location.protocol === 'https:')) {
-    return window.location.origin;
-  }
-  return '';
+  return getSharedServerUrl();
 }
 
 function setAuthMode(mode) {
@@ -694,7 +691,7 @@ function connectMultiplayerFromInputs() {
   prefs.mpServer = '';
   savePrefs();
   if (authToken && !authToken.startsWith('offline_') && !authToken.startsWith('guest_')) {
-    mp.connect({ serverUrl: '', room: 'monde', authToken, profile: buildMpProfile() });
+    mp.connect({ serverUrl: getSharedServerUrl(), authToken, profile: buildMpProfile() });
   }
 }
 
