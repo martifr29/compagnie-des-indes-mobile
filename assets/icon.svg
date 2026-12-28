@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#1e3a52"/>
+      <stop offset="100%" stop-color="#09131c"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="108" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="204" fill="none" stroke="url(#gold)" stroke-width="10" opacity="0.65"/>
+  <!-- Vagues -->
+  <path d="M96 346 Q156 320 216 346 T336 346 T416 346 L416 400 L96 400 Z" fill="#1e5f7c" opacity="0.9"/>
+  <path d="M96 368 Q156 348 216 368 T336 368 T416 368" fill="none" stroke="#bae6fd" stroke-width="7" stroke-linecap="round" opacity="0.65"/>
+  <!-- Coque -->
+  <path d="M138 308 L374 308 C358 344 328 358 256 358 C184 358 154 344 138 308 Z" fill="#5c381c" stroke="url(#gold)" stroke-width="7"/>
+  <rect x="166" y="316" width="180" height="14" rx="4" fill="#d9a441"/>
+  <!-- Mâts & voiles -->
+  <line x1="256" y1="112" x2="256" y2="308" stroke="#f5d27a" stroke-width="10" stroke-linecap="round"/>
+  <line x1="196" y1="162" x2="196" y2="308" stroke="#f5d27a" stroke-width="7"/>
+  <line x1="316" y1="152" x2="316" y2="308" stroke="#f5d27a" stroke-width="7"/>
+  <path d="M210 156 L302 156 Q316 196 298 232 L212 232 Q226 196 210 156 Z" fill="#fffaf0"/>
+  <path d="M222 118 L290 118 Q298 136 286 150 L224 150 Q232 136 222 118 Z" fill="#f7edd5"/>
+  <path d="M168 184 L214 184 Q224 218 212 246 L168 246 Q178 218 168 184 Z" fill="#f4e7c8"/>
+  <path d="M298 176 L346 176 Q358 212 344 244 L298 244 Q310 212 298 176 Z" fill="#f4e7c8"/>
+  <!-- Pavillon -->
+  <path d="M256 106 L256 76 L296 86 L256 96 Z" fill="#ce1126"/>
+</svg>
