@@ -2391,3 +2391,69 @@ body.is-mobile .controls-summary {
   }
 }
 
+/* Bouton & guide d'installation PWA (1 clic Android/Chrome/Edge + guide iOS) */
+.btn-install-app {
+  width: 100%;
+  margin-top: 8px;
+  min-height: 40px;
+  font-size: 12.5px;
+  border: 1px dashed rgba(212, 179, 108, 0.55);
+  background: rgba(16, 44, 64, 0.42);
+  color: #fde68a;
+}
+.btn-install-app:hover {
+  background: rgba(24, 62, 88, 0.65);
+  border-color: #fde047;
+}
+.install-guide-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 700;
+  background: rgba(4, 9, 14, 0.74);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.install-guide-backdrop.hidden {
+  display: none !important;
+}
+.install-guide-card {
+  width: min(420px, 100%);
+  padding: 18px 20px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(182, 144, 72, 0.8);
+  background: linear-gradient(165deg, #f7f1e3, #e9dcc2);
+  color: #241910;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65);
+}
+.install-guide-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid rgba(154, 117, 51, 0.35);
+  font-family: var(--font-display);
+  font-size: 16px;
+  color: #4a3118;
+}
+.install-steps {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.install-key {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: rgba(30, 58, 95, 0.14);
+  border: 1px solid rgba(30, 58, 95, 0.35);
+  font-weight: 700;
+}

@@ -10,8 +10,8 @@
   <meta name="apple-mobile-web-app-title" content="Compagnie" />
   <title>Compagnie des Indes — Mobile</title>
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
-  <link rel="apple-touch-icon" href="assets/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="assets/icon-192.png" />
   <meta name="description" content="Version mobile tactile & PWA de Compagnie des Indes (XVIe–XVIIIe siècle) : commerce, exploration, batailles navales et serveur unique." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -2410,6 +2410,72 @@ body.is-mobile .controls-summary {
   }
 }
 
+/* Bouton & guide d'installation PWA (1 clic Android/Chrome/Edge + guide iOS) */
+.btn-install-app {
+  width: 100%;
+  margin-top: 8px;
+  min-height: 40px;
+  font-size: 12.5px;
+  border: 1px dashed rgba(212, 179, 108, 0.55);
+  background: rgba(16, 44, 64, 0.42);
+  color: #fde68a;
+}
+.btn-install-app:hover {
+  background: rgba(24, 62, 88, 0.65);
+  border-color: #fde047;
+}
+.install-guide-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 700;
+  background: rgba(4, 9, 14, 0.74);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.install-guide-backdrop.hidden {
+  display: none !important;
+}
+.install-guide-card {
+  width: min(420px, 100%);
+  padding: 18px 20px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(182, 144, 72, 0.8);
+  background: linear-gradient(165deg, #f7f1e3, #e9dcc2);
+  color: #241910;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65);
+}
+.install-guide-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid rgba(154, 117, 51, 0.35);
+  font-family: var(--font-display);
+  font-size: 16px;
+  color: #4a3118;
+}
+.install-steps {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.install-key {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: rgba(30, 58, 95, 0.14);
+  border: 1px solid rgba(30, 58, 95, 0.35);
+  font-weight: 700;
+}
 
 </style>
 </head>
@@ -2647,8 +2713,19 @@ body.is-mobile .controls-summary {
           <button type="button" class="btn" data-mobile-menu="chat">💬 Chat</button>
           <button type="button" class="btn" data-mobile-menu="mute">🔊 Son</button>
           <button type="button" class="btn btn-primary" data-mobile-menu="pause">⚙️ Paramètres</button>
-          <button type="button" class="btn" data-mobile-menu="defenses">🛡️ Défenses</button>
+          <button type="button" class="btn" data-install-app="1">📲 Installer</button>
         </div>
+      </div>
+    </div>
+
+    <!-- GUIDE D'INSTALLATION PWA (iOS SAFARI / SECOURS) -->
+    <div id="install-guide-backdrop" class="install-guide-backdrop hidden" role="dialog" aria-modal="true" aria-label="Installer l’application">
+      <div class="install-guide-card">
+        <div class="install-guide-head">
+          <span>📲 Installer Compagnie des Indes</span>
+          <button id="btn-install-guide-close" type="button" class="tutorial-close" style="color:#4a3118;">✕</button>
+        </div>
+        <div id="install-guide-body"></div>
       </div>
     </div>
 
@@ -2727,6 +2804,7 @@ body.is-mobile .controls-summary {
             </div>
             <div class="auth-divider"><span>ou tester tout de suite</span></div>
             <button type="button" id="btn-guest-play" class="btn btn-gold btn-menu-lg btn-cta-glow">⚓ Jouer immédiatement (Mode invité)</button>
+            <button type="button" id="btn-install-app" class="btn btn-install-app" data-install-app="1">📲 Installer l’appli sur l’écran d’accueil</button>
           </div>
         </div>
 
@@ -2741,6 +2819,7 @@ body.is-mobile .controls-summary {
             <button id="btn-menu-play" type="button" class="btn btn-primary btn-menu-lg btn-cta-glow">⛵ Jouer</button>
             <button id="btn-continue" type="button" class="btn btn-gold btn-menu-lg">📜 Reprendre la Partie</button>
             <button id="btn-menu-settings" type="button" class="btn btn-menu-lg">⚙️ Paramètres</button>
+            <button type="button" class="btn btn-install-app" data-install-app="1">📲 Installer l’appli</button>
             <button id="btn-auth-logout" type="button" class="btn btn-sm">🚪 Changer de compte</button>
           </div>
 
@@ -16913,9 +16992,15 @@ function initMobileControls({ canvas, keys, callbacks }) {
   const btnFightFire = document.getElementById('btn-m-btl-fire');
   const btnPump = document.getElementById('btn-m-btl-pump');
 
+  let wasMobile = mobile;
   const syncClass = () => {
     const active = isMobileMode();
     document.body.classList.toggle('is-mobile', active);
+    if (active && !wasMobile && chatBox && !chatBox.classList.contains('collapsed')) {
+      chatBox.classList.add('collapsed');
+      if (chatToggle) chatToggle.textContent = '▸';
+    }
+    wasMobile = active;
     return active;
   };
   window.addEventListener('resize', syncClass);
@@ -16988,10 +17073,123 @@ function initMobileControls({ canvas, keys, callbacks }) {
 }
 
 
+// === pwa.js ===
+// ============================================================================
+// INSTALLATION PWA EN 1 CLIC (ANDROID / CHROME / EDGE) + GUIDE iOS SAFARI
+// ============================================================================
+function initPwaInstall() {
+  if (typeof window === 'undefined') return { promptInstall: () => {} };
+
+  const isStandalone = () =>
+    Boolean(
+      window.matchMedia?.('(display-mode: standalone)').matches ||
+        window.matchMedia?.('(display-mode: fullscreen)').matches ||
+        window.navigator?.standalone === true
+    );
+
+  const isIos = () => /iphone|ipad|ipod/i.test(navigator.userAgent || '');
+
+  // Enregistrement du Service Worker (uniquement en http/https)
+  if (
+    'serviceWorker' in navigator &&
+    (window.location.protocol === 'https:' ||
+      window.location.hostname === 'localhost' ||
+      window.location.hostname === '127.0.0.1')
+  ) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+
+  let deferredPrompt = null;
+  const installBtns = () => Array.from(document.querySelectorAll('[data-install-app], #btn-install-app'));
+  const guideBackdrop = document.getElementById('install-guide-backdrop');
+  const guideClose = document.getElementById('btn-install-guide-close');
+  const guideBody = document.getElementById('install-guide-body');
+
+  const syncButtons = () => {
+    const installed = isStandalone();
+    installBtns().forEach((btn) => {
+      btn.classList.toggle('hidden', installed);
+    });
+  };
+
+  const openGuide = (mode) => {
+    if (!guideBackdrop || !guideBody) return;
+    if (mode === 'ios') {
+      guideBody.innerHTML = `
+        <ol class="install-steps">
+          <li>Dans <strong>Safari</strong>, appuyez sur le bouton <strong>Partager</strong> <span class="install-key">□↑</span> en bas de l’écran.</li>
+          <li>Faites défiler et choisissez <strong>« Sur l’écran d’accueil »</strong>.</li>
+          <li>Appuyez sur <strong>Ajouter</strong> : l’icône <strong>Compagnie</strong> apparaît sur votre téléphone en plein écran !</li>
+        </ol>
+      `;
+    } else {
+      guideBody.innerHTML = `
+        <ol class="install-steps">
+          <li>Ouvrez le menu de votre navigateur (<strong>⋮</strong> sur Chrome Android ou Edge).</li>
+          <li>Choisissez <strong>« Installer l’application »</strong> ou <strong>« Ajouter à l’écran d’accueil »</strong>.</li>
+          <li>Validez : le jeu se lancera comme une vraie application, sur le même serveur PC &amp; mobile !</li>
+        </ol>
+      `;
+    }
+    guideBackdrop.classList.remove('hidden');
+  };
+
+  const promptInstall = async () => {
+    if (isStandalone()) return;
+    if (deferredPrompt) {
+      try {
+        deferredPrompt.prompt();
+        const choice = await deferredPrompt.userChoice;
+        if (choice?.outcome === 'accepted') {
+          deferredPrompt = null;
+          syncButtons();
+        }
+      } catch {
+        openGuide(isIos() ? 'ios' : 'generic');
+      }
+      return;
+    }
+    openGuide(isIos() ? 'ios' : 'generic');
+  };
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    installBtns().forEach((btn) => {
+      btn.classList.remove('hidden');
+      if (btn.id === 'btn-install-app') btn.textContent = '📲 Installer l’application (1 clic)';
+    });
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredPrompt = null;
+    syncButtons();
+  });
+
+  guideClose?.addEventListener('click', () => guideBackdrop?.classList.add('hidden'));
+  guideBackdrop?.addEventListener('click', (e) => {
+    if (e.target === guideBackdrop) guideBackdrop.classList.add('hidden');
+  });
+
+  document.addEventListener('click', (e) => {
+    const target = e.target.closest?.('[data-install-app], #btn-install-app');
+    if (!target) return;
+    e.preventDefault();
+    promptInstall();
+  });
+
+  syncButtons();
+  return { promptInstall, isStandalone };
+}
+
+
 // === main.js ===
 // ============================================================================
 // BOUCLE PRINCIPALE — CANONS CLIC DROIT, TEMPÊTES, LIGNES, COLONIES & 3 NATIONS
 // ============================================================================
+
 
 
 
@@ -18135,6 +18333,8 @@ function resizeCanvas() {
 }
 window.addEventListener('resize', resizeCanvas);
 resizeCanvas();
+
+initPwaInstall();
 
 const mobileCtrl = initMobileControls({
   canvas,

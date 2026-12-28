@@ -209,9 +209,15 @@ export function initMobileControls({ canvas, keys, callbacks }) {
   const btnFightFire = document.getElementById('btn-m-btl-fire');
   const btnPump = document.getElementById('btn-m-btl-pump');
 
+  let wasMobile = mobile;
   const syncClass = () => {
     const active = isMobileMode();
     document.body.classList.toggle('is-mobile', active);
+    if (active && !wasMobile && chatBox && !chatBox.classList.contains('collapsed')) {
+      chatBox.classList.add('collapsed');
+      if (chatToggle) chatToggle.textContent = '▸';
+    }
+    wasMobile = active;
     return active;
   };
   window.addEventListener('resize', syncClass);

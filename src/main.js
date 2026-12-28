@@ -69,6 +69,7 @@ import { MultiplayerClient } from './multiplayer.js';
 import { UIManager } from './ui.js';
 import { AudioManager } from './audio.js';
 import { initMobileControls } from './mobile.js';
+import { initPwaInstall } from './pwa.js';
 
 const SAVE_KEY = 'compagnie_des_indes_xvi_broadside_v6';
 const PREFS_KEY = 'compagnie_des_indes_prefs_v1';
@@ -1204,6 +1205,8 @@ function resizeCanvas() {
 }
 window.addEventListener('resize', resizeCanvas);
 resizeCanvas();
+
+initPwaInstall();
 
 const mobileCtrl = initMobileControls({
   canvas,

@@ -10,8 +10,8 @@
   <meta name="apple-mobile-web-app-title" content="Compagnie" />
   <title>Compagnie des Indes — Mobile</title>
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
-  <link rel="apple-touch-icon" href="assets/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="assets/icon-192.png" />
   <meta name="description" content="Version mobile tactile & PWA de Compagnie des Indes (XVIe–XVIIIe siècle) : commerce, exploration, batailles navales et serveur unique." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -252,8 +252,19 @@
           <button type="button" class="btn" data-mobile-menu="chat">💬 Chat</button>
           <button type="button" class="btn" data-mobile-menu="mute">🔊 Son</button>
           <button type="button" class="btn btn-primary" data-mobile-menu="pause">⚙️ Paramètres</button>
-          <button type="button" class="btn" data-mobile-menu="defenses">🛡️ Défenses</button>
+          <button type="button" class="btn" data-install-app="1">📲 Installer</button>
         </div>
+      </div>
+    </div>
+
+    <!-- GUIDE D'INSTALLATION PWA (iOS SAFARI / SECOURS) -->
+    <div id="install-guide-backdrop" class="install-guide-backdrop hidden" role="dialog" aria-modal="true" aria-label="Installer l’application">
+      <div class="install-guide-card">
+        <div class="install-guide-head">
+          <span>📲 Installer Compagnie des Indes</span>
+          <button id="btn-install-guide-close" type="button" class="tutorial-close" style="color:#4a3118;">✕</button>
+        </div>
+        <div id="install-guide-body"></div>
       </div>
     </div>
 
@@ -332,6 +343,7 @@
             </div>
             <div class="auth-divider"><span>ou tester tout de suite</span></div>
             <button type="button" id="btn-guest-play" class="btn btn-gold btn-menu-lg btn-cta-glow">⚓ Jouer immédiatement (Mode invité)</button>
+            <button type="button" id="btn-install-app" class="btn btn-install-app" data-install-app="1">📲 Installer l’appli sur l’écran d’accueil</button>
           </div>
         </div>
 
@@ -346,6 +358,7 @@
             <button id="btn-menu-play" type="button" class="btn btn-primary btn-menu-lg btn-cta-glow">⛵ Jouer</button>
             <button id="btn-continue" type="button" class="btn btn-gold btn-menu-lg">📜 Reprendre la Partie</button>
             <button id="btn-menu-settings" type="button" class="btn btn-menu-lg">⚙️ Paramètres</button>
+            <button type="button" class="btn btn-install-app" data-install-app="1">📲 Installer l’appli</button>
             <button id="btn-auth-logout" type="button" class="btn btn-sm">🚪 Changer de compte</button>
           </div>
 
